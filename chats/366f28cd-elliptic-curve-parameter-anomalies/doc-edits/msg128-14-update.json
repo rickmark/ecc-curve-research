@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "640c7d33-e251-4b44-a2c2-86df8171ff45",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mahfnnxt0q2.764\"]},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"## The reconstructed selection rule\\n\\nOne rule reproduces every prime and every b across all four curves: among primes p = 2^k − 2^32 − c (c = 1, 3, 5, …) with p ≡ 1 (mod 3), take the first whose curve y² = x³ + b has prime order for some b in {3, 5, 7}, and use the smallest such b. The order of each candidate was found from the six sextic-twist possibilities via Cornacchia and confirmed against random points; the procedure reproduces every published group order n exactly.\\n\\n| Curve | c used | Prime-order b (1–30) | b chosen | First workable? |\\n| --- | --- | --- | --- | --- |\\n| secp160k1 | 21389 | 7, 12, 15, 19 | 7 | 5th (4 skipped) |\\n| secp192k1 | 4553 | 3, 11, 14, 20, 24, 26 | 3 | 1st |\\n| secp224k1 | 6803 | 2, 5, 6, 15, 18 | 5 | 1st |\\n| secp256k1 | 977 | 7, 12, 20, 23, 26 | 7 | 1st |\\n\\nThe three larger curves use the first workable prime of their form. secp160k1 is the only curve that skips: with b widened to any value, four earlier primes (c = 3929, 16919, 18293, 20309) have a prime-order curve, but none for b in {3, 5, 7}, so under the {3, 5, 7} rule they are rejected and 21389 is the fifth candidate and the first that qualifies.\\n\\nTwo parts of the rule are explained. The prime p ≡ 1 (mod 3) is the documented endomorphism requirement; a preference for small b is ordinary. Two parts are not. The restriction to {3, 5, 7} excludes b = 2, which gives a prime-order curve at secp160k1's c = 18293 and at secp224k1's prime, and was passed over both times. And every prime is ≡ 1 (mod 7), treated separately below.\\n\\nA generator convention also holds across all four curves and secp160k1 included: given x(H), the y-coordinate chosen is the even one of the two square roots. This matches the base-point convention NIST states for the binary Koblitz curves (minimal x, even y), and is the one piece of the generator rule that is documented elsewhere.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "11e2c64f-74be",
+  "object": "node"
+ }
+}

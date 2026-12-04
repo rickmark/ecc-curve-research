@@ -1,0 +1,11 @@
+[stderr]: Traceback (most recent call last):
+  File "/code/079838e158ba45ada6487800184fdf13.py", line 38, in <module>
+    os_=cands(p)
+        ^^^^^^^^
+  File "/code/079838e158ba45ada6487800184fdf13.py", line 23, in cands
+    x,y=corn(p); t,s=2*x,2*y
+        ^^^^^^^
+  File "/code/079838e158ba45ada6487800184fdf13.py", line 20, in corn
+    while b>L: a,b=b,a%b
+          ^^^
+TypeError: '>' not supported between instances of 'NoneType' and 'int'

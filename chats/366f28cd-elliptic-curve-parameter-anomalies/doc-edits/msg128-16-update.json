@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "640c7d33-e251-4b44-a2c2-86df8171ff45",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mahfnnxt0q2.765\"]},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"## The mod 7 regularity\\n\\nEvery prime being ≡ 1 (mod 7) is the regularity with the least explanation. Part of it is forced by the choice of b. A prime-order Koblitz curve needs b to be a non-square mod p; for p ≡ 3 (mod 4), quadratic reciprocity then restricts p to 1, 2 or 4 (mod 7) when b = 7. A scan of 55 prime-order b = 7 curves confirmed the restriction holds without exception.\\n\\nSo secp160k1 and secp256k1, both b = 7, each had about a 1 in 3 chance of landing on 1 (mod 7) rather than 1 in 6. secp192k1 (b = 3) and secp224k1 (b = 5) carry no such constraint and sit near 1 in 6. All four landing on 1 (mod 7) by chance has odds near 1 in 320. After removing the part forced by b = 7, the residual is the two unconstrained curves also landing there, about a 1 in 36 coincidence.\\n\\nThat residual is real but thin. It is too weak to assert as a deliberate rule and too structured to dismiss, so it is recorded here as an open regularity, not a finding. Notably the mod 7 rule never had to reject a prime: on all four curves the first workable prime already satisfied it. A rule that never filters anything, yet holds every time, is the kind of residue this draft is meant to surface rather than resolve.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "11e2c64f-74be",
+  "object": "node"
+ }
+}

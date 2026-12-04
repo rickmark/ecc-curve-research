@@ -1,0 +1,1 @@
+{"returncode":0,"stdout":"X0 prime? False  core prime? False\nX0 small factors {3: 1} rest bits 165 False\ncore small factors {2: 1, 3: 1, 7: 1, 43: 1, 13217: 1, 147227: 1} rest bits 110 False\npi - | e - | sqrt2 - | sqrt3 - | sqrt5 - | sqrt7 - | ln2 - | phi - | cbrt2 - | cbrt3 - | cbrt7 - | euler - | \nhash candidates tried: 140115 no hits\n","stderr":""}

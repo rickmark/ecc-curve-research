@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "64c44a18-ca50-4893-9607-4f3c59e6e792",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"find\",\"text\":\"Among primes that are 1 mod 3, about one in six is also 1 mod 7, so four of four by chance has odds near 1 in 1,300.\"},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"Part of this is forced by b = 7. Prime order needs b to be a non-square, and for p ≡ 3 (mod 4) quadratic reciprocity then restricts p to 1, 2 or 4 (mod 7); a scan of 55 prime-order b = 7 curves confirmed it. So secp160k1 and secp256k1 each land on 1 (mod 7) with chance about 1 in 3, while secp192k1 (b = 3) and secp224k1 (b = 5) have no such constraint and sit at about 1 in 6. Four of four by chance has odds near 1 in 320.\"},\"as\":\"text\"}}]}",
+ "ref": {
+  "id": "be9bb90d-073a",
+  "object": "node"
+ }
+}

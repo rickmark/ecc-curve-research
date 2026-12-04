@@ -1,0 +1,11 @@
+used c = 21389
+1103 [(3, False, False), (5, False, True), (7, False, False)] 
+1187 [(3, False, True), (5, False, True), (7, False, False)] 
+[stderr]: Traceback (most recent call last):
+  File "/code/8c9208b1d2144395bb6fecbb4a5ae546.py", line 36, in <module>
+    row=[(b,isprime(order_of(p,b)),pow((X0**3+b)%p,(p-1)//2,p)==1) for b in (3,5,7)]
+                    ^^^^^^^^^^^^^
+  File "/code/8c9208b1d2144395bb6fecbb4a5ae546.py", line 19, in order_of
+    t,s=list(cornacchia(1,3,4*p))[0]
+        ~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

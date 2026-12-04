@@ -1,0 +1,12 @@
+{
+ "ref": {
+  "id": "be9bb90d-073a",
+  "object": "node"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"insert\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mxp0h5x2ec3.6439\"]},\"side\":\"before\",\"source\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Finding 5: no extension-field weakness, and the binary control\\n\\nThe MOV/pairing condition for an attack through GF(p^k) is that n divides p^k − 1. This was tested for k = 7, for k = 1806 = 2·3·7·43 and all its divisors, and for 2·3·43 and its divisors, on all four prime curves. None holds. The embedding degree divides n − 1, and n − 1 has no factor of 7 or 43 on any curve, so no extension of degree divisible by 7 or 43 can ever be the embedding field. The degree-7 extension was checked in full: the group over GF(p⁷) contains the original subgroup unchanged, with small cofactors (for example 3529 for secp160k1) that are all ≡ 1 (mod 7) as the arithmetic forces. So the mod 7 regularity cannot act through an extension field, and no GF(p^k) weakness was found.\\n\\nThe binary Koblitz curves (sect163k1–sect571k1, identical to NIST K-163–K-571) are a useful control, since they come from the same designers and era but a different complex-multiplication field, Q(√−7). Their G/2 x-coordinates share no common value, unlike secp224k1 and secp256k1. NIST states the rule for these: the base point has minimal |Gx| with Gy even. That minimal-x rule explains the absence of a shared value, and the even-Gy half of it matches the y-convention observed on the prime curves.\\n\\nThe contrast is the point. The binary curves follow a documented base-point rule (minimal x, even y). The prime curves do not: their generators share a 166-bit value that minimal-x cannot produce, and SEC 2 documents no rule for it. Same designers, same era, one family documented and one not. This makes the shared-seed anomaly specific to the prime Koblitz family.\"},\"as\":\"markdown\"}}]}",
+ "container": {
+  "id": "64c44a18-ca50-4893-9607-4f3c59e6e792",
+  "kind": "project"
+ }
+}

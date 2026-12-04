@@ -1,0 +1,1 @@
+{"returncode":0,"stdout":"sect163k1 G on curve True | 2*(G/2)==G True | x(G/2) 0x23e21d6019e1211f6bd47ec180256e97\nsect233k1 G on curve True | 2*(G/2)==G True | x(G/2) 0xa784b4cabc29a014b5b907a07d64af22107ebfbe6e788084b3806a11c5\n","stderr":""}

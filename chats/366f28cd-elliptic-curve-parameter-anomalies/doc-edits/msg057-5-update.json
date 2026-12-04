@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "64c44a18-ca50-4893-9607-4f3c59e6e792",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"find\",\"text\":\"Only b in {3, 5, 7} was tested.\"},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"b was tested from 1 to 30 only.\"},\"as\":\"text\"}},{\"op\":\"replace\",\"target\":{\"kind\":\"find\",\"text\":\"The scan has not yet been run for the 192-, 224- and 256-bit curves.\"},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"For the 192-, 224- and 256-bit curves the scan stopped at the prime each curve uses.\"},\"as\":\"text\"}},{\"op\":\"replace\",\"target\":{\"kind\":\"find\",\"text\":\"covered only c ≤ 21389\"},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"covered c ≤ 60000 for the 160-bit curve\"},\"as\":\"text\"}},{\"op\":\"replace\",\"target\":{\"kind\":\"find\",\"text\":\"Running the same combined scan on secp192k1, secp224k1 and secp256k1 would show whether each also uses its first qualifying prime.\"},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"Is the mod 7 regularity a rule or a coincidence? It never rejected a prime on any of the four curves.\"},\"as\":\"text\"}}]}",
+ "ref": {
+  "id": "be9bb90d-073a",
+  "object": "node"
+ }
+}

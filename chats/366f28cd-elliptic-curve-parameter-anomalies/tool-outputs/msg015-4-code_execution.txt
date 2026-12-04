@@ -1,0 +1,5 @@
+[stderr]: Traceback (most recent call last):
+  File "/code/aaaa9766dc9744d4bdcbc8ae3f873cb7.py", line 21, in <module>
+    p0=curves['secp160k1'][0]
+       ^^^^^^
+NameError: name 'curves' is not defined

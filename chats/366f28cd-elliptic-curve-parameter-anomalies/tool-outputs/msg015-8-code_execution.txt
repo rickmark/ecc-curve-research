@@ -1,0 +1,8 @@
+[stderr]: Traceback (most recent call last):
+  File "/code/9864314585d84d22a85ecd3cd2c4fc18.py", line 34, in <module>
+    os_=cands(p)
+        ^^^^^^^^
+  File "/code/9864314585d84d22a85ecd3cd2c4fc18.py", line 19, in cands
+    x,y=list(cornacchia(1,3,p))[0]; t,s=2*x,2*y
+        ~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range

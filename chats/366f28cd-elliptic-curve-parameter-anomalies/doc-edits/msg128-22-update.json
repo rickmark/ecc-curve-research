@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "640c7d33-e251-4b44-a2c2-86df8171ff45",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mahfnnxt0q2.768\"]},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Open questions\\n\\nThe reconstruction is partial by design, and several threads are live rather than closed.\\n\\nThe generator offset is the narrowest gap. The shared core and the even-y convention are pinned, but two per-curve edges are not explained: secp192k1's 19-bit prefix 0x554123b78 above the shared value, and secp160k1's top bits 0x48 where the others read 0x3b78. The low hex digit (2, 6, 3, 3) is not the first valid offset on any curve, so a simple count-up search is ruled out. What determines these edges is unknown.\\n\\nThe seed origin is unresolved. The 166-bit value is an integer, not a field element, and is not recovered as ASCII or as an obvious hash output. Whether it is a hash of some unpublished input, the low bits of a mathematical constant, or a chosen value with a property not yet identified, remains open. The question matters because a single integer standing above all four curves is the strongest sign of a procedure run once and reduced per curve.\\n\\nThe mod 7 regularity and the 1806 divisibility are patterns whose mechanism, if any, is not understood. They have been checked against the extension-field and smoothness models and act through neither. This does not mean they are meaningless; it means the model that would explain them has not been found. They are kept on the table as properties under investigation.\\n\\nNothing here should be read as a security claim in either direction. The curves are not shown weak, and they are not shown secure; several named attack paths are shown not to apply, which is a narrower statement. The value of the reconstruction is that it makes the undisclosed procedure explicit and testable, so that each residual property can be examined on its own terms rather than assumed benign.\\n\\nThis is a working draft. Verification code for every computation above is available on request, and the figures can be regenerated from the published SEC 2 and NIST parameters.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "11e2c64f-74be",
+  "object": "node"
+ }
+}

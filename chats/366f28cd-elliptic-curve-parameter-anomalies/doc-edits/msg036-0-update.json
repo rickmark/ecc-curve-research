@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "64c44a18-ca50-4893-9607-4f3c59e6e792",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"insert\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mxp0h5x2ec3.2723\"]},\"side\":\"before\",\"source\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Finding 4: the larger curves skip nothing\\n\\nFor secp192k1, secp224k1 and secp256k1, the prime each uses is the first prime of its form, p = 2^k − 2^32 − c, that has a prime-order curve for any b from 1 to 30. secp160k1 is the only curve with skipped primes.\\n\\n| Curve | c used | Prime-order b values (1–30) | b chosen | p ≡ 1 (mod 7) |\\n| --- | --- | --- | --- | --- |\\n| secp192k1 | 4553 | 3, 11, 14, 20, 24, 26 | 3 | Yes |\\n| secp224k1 | 6803 | 2, 5, 6, 15, 18 | 5 | Yes |\\n| secp256k1 | 977 | 7, 12, 20, 23, 26 | 7 | Yes |\\n\\nsecp224k1 passes over b = 2, which gives a prime-order curve at its prime, and takes b = 5. This is a second, independent exclusion of b = 2, alongside c = 18293 for secp160k1.\\n\\nOne rule reproduces every prime and every b across all four curves: take the first prime whose curve has prime order for some b in {3, 5, 7}, and use the smallest such b. This rule alone accounts for secp160k1's four skips.\\n\\nThe mod 7 rule never had to reject a prime on the three larger curves, because each first workable prime already satisfies it. Among primes that are 1 mod 3, about one in six is also 1 mod 7, so four of four by chance has odds near 1 in 1,300. That is suggestive, but not conclusive: the regularity remains unexplained.\\n\\n## Interpretation\\n\\nThese results show undisclosed selection rules, not a weakness. Two of the choices have standard reasons. p ≡ 1 (mod 3) gives these curves complex multiplication by the ring of integers of Q(√−3), which makes group orders easy to compute and enables the GLV speedup. Its known security cost is about a √6 speedup to Pollard rho. Small b values are an ordinary efficiency preference.\\n\\nTwo regularities have no stated reason in SEC 2:\\n\\n- the exclusion of b = 2 and the restriction to b in {3, 5, 7}\\n- every prime being ≡ 1 (mod 7)\\n\\nNo known mechanism turns either into a trapdoor. Note that b = 5 is not a Heegner number, so the b set is not explained by class-number-one fields.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "be9bb90d-073a",
+  "object": "node"
+ }
+}

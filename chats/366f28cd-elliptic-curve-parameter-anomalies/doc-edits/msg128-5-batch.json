@@ -1,0 +1,50 @@
+{
+ "container": {
+  "kind": "project",
+  "create": {
+   "name": "An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves",
+   "doc": {
+    "blocks": {
+     "asof": {
+      "type": "date",
+      "value": "2026-11-11"
+     },
+     "me": {
+      "type": "mention",
+      "user": "me"
+     },
+     "s1": {
+      "type": "pending",
+      "intent": "Background: Koblitz curves, SEC 2, the three residues, and what is and isn't documented"
+     },
+     "s2": {
+      "type": "pending",
+      "intent": "The shared generator seed: the G/2 computation and the 166-bit value across all four curves"
+     },
+     "s3": {
+      "type": "pending",
+      "intent": "The reconstructed selection rule: first workable prime, b in {3,5,7} smallest-first, even-y"
+     },
+     "s4": {
+      "type": "pending",
+      "intent": "The mod 7 regularity: partly explained by b=7, residual coincidence, still open"
+     },
+     "s5": {
+      "type": "pending",
+      "intent": "Attack paths checked: extension fields GF(p^7), GF(p^1806), smoothness; what is closed and what that does and does not mean"
+     },
+     "s6": {
+      "type": "pending",
+      "intent": "The binary control: sect_k1 curves follow a documented minimal-x even-y rule and share no seed"
+     },
+     "s7": {
+      "type": "pending",
+      "intent": "Open questions: the secp192k1 prefix, secp160k1's altered top byte, the seed origin, the 1806 observation, unexplained properties under investigation"
+     }
+    },
+    "markdown": "# An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves\n\n<?claude block asof?> · <?claude block me?> · working draft\n\nThe four prime-field Koblitz curves in SEC 2 (secp160k1, secp192k1, secp224k1, secp256k1) carry regularities in their primes, their coefficients b, and their generators that the standard never states. This draft reconstructs as much of the generation procedure as the published parameters allow, checks several attack paths against the result, and marks what remains unexplained. The reconstructed rule is a fact about how the curves were made. It is not, on its own, a statement about their security: the properties behind the mod 7 regularity and the shared generator seed are not yet understood, and that is exactly why no security claim is made in either direction.\n\n<?claude block s1?>\n\n<?claude block s2?>\n\n<?claude block s3?>\n\n<?claude block s4?>\n\n<?claude block s5?>\n\n<?claude block s6?>\n\n<?claude block s7?>"
+   }
+  }
+ },
+ "batch": []
+}

@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "640c7d33-e251-4b44-a2c2-86df8171ff45",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mahfnnxt0q2.766\"]},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Attack paths checked\\n\\nBecause the mod 7 rule and the shared seed are undisclosed, it is natural to ask whether either exposes a weakness. Several concrete paths were tested. Each is reported as applies or does not apply, not as a verdict on the curves overall.\\n\\nExtension-field (MOV/pairing) reduction requires the group order n to divide p^k − 1 for some feasible k, which makes the embedding degree k. This was checked for k = 7, for k = 1806 = 2·3·7·43 and every divisor, and for 2·3·43 and every divisor. None holds on any curve. There is also a short proof that no degree divisible by 7 or 43 can qualify: the embedding degree divides n − 1, and n − 1 has no factor of 7 or 43 on any of the four curves. The degree-7 case was examined in full: the group over GF(p⁷) contains the original order-n subgroup unchanged, with small cofactors (for example 3529 for secp160k1) that are ≡ 1 (mod 7) as the arithmetic forces. The mod 7 regularity therefore cannot act through an extension field.\\n\\nSmoothness of p ± 1 was checked, since the primes were suspected of hidden factor structure. Beyond the shared 2·3·7 in p − 1 (that is, divisibility by 42), the remaining factorisations differ on every curve and are not smooth. p is public, so p ± 1 smoothness has no bearing on the curve's discrete log regardless.\\n\\nThe integer 1806 arises because the 152-bit shared core factors as 2·3·7·43·13217·147227·10701583·1003369105457·83266702588577, divisible by 1806. This is a property of the seed as an integer; it is tested as an attack only through the extension-field condition above, which it fails. Divisibility of an x-coordinate has no action in the curve group.\\n\\nWhat these results establish is narrow: these specific paths do not apply to these curves. They do not establish that the curves are secure. The properties behind the mod 7 rule and the shared seed are not understood, and an unexamined property cannot be certified absent. The closed paths are reported precisely so that the open ones are not mistaken for settled.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "11e2c64f-74be",
+  "object": "node"
+ }
+}

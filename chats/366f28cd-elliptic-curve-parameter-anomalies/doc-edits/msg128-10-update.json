@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "640c7d33-e251-4b44-a2c2-86df8171ff45",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"replace\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mahfnnxt0q2.762\"]},\"with\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Background\\n\\nA Koblitz curve over a prime field is a curve y² = x³ + b with a ≡ 0, defined over a field GF(p) where p ≡ 1 (mod 3). That congruence gives the curve complex multiplication by the ring of integers of Q(√−3), an efficiently computable endomorphism, which in turn enables the GLV scalar-multiplication speedup. SEC 2 recommends four such curves: secp160k1, secp192k1, secp224k1, and secp256k1. The last is the curve used by Bitcoin and many other systems.\\n\\nSEC 2 describes the generation of these curves only as repeatedly selecting parameters that admit an efficiently computable endomorphism until a prime-order curve is found. It gives no seed and no derivation for the generator points, in contrast to the verifiably random curves in the same document, whose seeds are published (and, as later observed, encode the ASCII string \\\"MinghuaQu\\\").\\n\\nThree regularities hold across all four prime Koblitz curves and are not stated in the standard:\\n\\n- every prime is ≡ 1 (mod 7), not only the required ≡ 1 (mod 3)\\n- every b lies in {3, 5, 7}\\n- every generator is twice a point whose x-coordinate is built from one shared value\\n\\nThis draft treats the three as residues of a single undisclosed generation procedure, reconstructs the parts of that procedure the published parameters determine, and tests the result against known attack models. The prime skip in secp160k1 and the shared generator value have been noted before; the two prime-congruence rules, the b constraint, and the offset analysis below appear to be new.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "11e2c64f-74be",
+  "object": "node"
+ }
+}

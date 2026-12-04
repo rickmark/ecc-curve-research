@@ -1,0 +1,12 @@
+{
+ "container": {
+  "id": "64c44a18-ca50-4893-9607-4f3c59e6e792",
+  "kind": "project"
+ },
+ "engine": "prose",
+ "payload": "{\"ops\":[{\"op\":\"insert\",\"target\":{\"kind\":\"blocks\",\"ids\":[\"mxp0h5x2ec3.2723\"]},\"side\":\"before\",\"source\":{\"from\":{\"kind\":\"inline\",\"content\":\"## Finding 3: the four skipped primes under a wider search\\n\\nWith b widened to 1–30 and no mod 7 filter, four primes below secp160k1's qualify, so 21389 is the fifth workable prime, as the paper states. The order test was checked first and reproduces secp160k1's published n exactly. The scan covered c ≤ 60000 with p ≡ 1 (mod 3). For p ≡ 2 (mod 3), y² = x³ + b is supersingular with even order, so those primes can never qualify.\\n\\n| c | Prime-order b values (1–30) | p ≡ 1 (mod 7) | Has b in {3, 5, 7} |\\n| --- | --- | --- | --- |\\n| 3929 | 12, 15 | No | No |\\n| 16919 | 11, 28 | No | No |\\n| 18293 | 2, 14, 18, 20 | No | No |\\n| 20309 | 17, 23, 26, 29 | No | No |\\n| 21389 (used) | 7, 12, 15, 19 | Yes | Yes (7) |\\n\\nEvery skipped prime fails both the b ∈ {3, 5, 7} rule and the mod 7 rule; 21389 is the first to pass both, and b = 7 is its smallest prime-order b. A rule of first prime with smallest b would have chosen c = 18293 with b = 2. The seed x-coordinate lands on several skipped curves (for example c = 18293, b = 18), so it is not the filter. From secp160k1 alone, the two rules cannot be told apart.\\n\\nStandard engineering explains p ≡ 1 (mod 3), which enables the GLV endomorphism, and a preference for small b. SEC 2 states neither the mod 7 rule nor the exclusion of b = 2, and no reason for either has been found.\"},\"as\":\"markdown\"}}]}",
+ "ref": {
+  "id": "be9bb90d-073a",
+  "object": "node"
+ }
+}
