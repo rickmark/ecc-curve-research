@@ -1,0 +1,411 @@
+Interpreting hex values as IEEE floats
+======================================
+
+Source: Claude desktop conversation, captured 2026-12-03.
+Personal information has been redacted. UI chrome and collapsed tool contents are not included.
+
+--- Message 1 / 29 — User ---
+
+Can the following be interpreted as IEEE floats, or some form of LEB128 or other encoding.   The far right value seems proportionate to the number of bits of the prefix secp192k1   55412 3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c6 6 secp224k1         3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c6 3 secp256k1         3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c6 3 secp160k1           48ce563f89a0ed9414f5aa28ad0d96d6795f9c6 2 Can these be interpreted as ieee floats?
+
+--- Message 2 / 29 — Claude ---
+
+[Tool/activity label: Testing whether the coordinates decode as floating-point numbers]
+Claude’s response was interrupted.
+
+--- Message 3 / 29 — User ---
+
+These are the X values for G/2 for the curves
+
+--- Message 4 / 29 — Claude ---
+
+[Tool/activity label: Read memory, ran a command]
+No, I don’t think floats or LEB128 fit, but the last digit does behave like something else: a small integer counter.
+I checked all four values first: each one doubles to its curve’s standard G, so the data is right.
+Floats and LEB128
+Widths:  the values are 159, 166, 166 and 187 bits, which fits no IEEE format (32, 64, 80, 128).
+Decoding:  I read the 256k1 value as doubles at every byte offset in both endiannesses. The exponents scatter from e-307 to e+278, which is what random bytes give.
+LEB128:  the high bits of the bytes show no continuation pattern, and the odd hex-digit counts mean there’s no natural byte framing.
+Structure:  a 156-bit middle that is identical across curves, with only the last digit moving by 1 to 4, is integer arithmetic. A float or varint re-encoding wouldn’t preserve that.
+The last digit as a counter
+I tested which final digits give a valid x (x³+b is a square mod p), holding the rest of each curve’s value fixed:
+Curve
+Valid last digits
+Used
+secp160k1
+0 1 2 3 6 c d f
+2
+secp192k1
+0 1 6 7 9 a b e
+6
+secp224k1
+2 3 5 8 a c d f
+3
+secp256k1
+1 3 4 8 a b c f
+3
+If the search is “start at …9c62 and increment until the point is on the curve”:
+160k1:  2 is valid, so no skips. This fits.
+192k1:  2 through 5 all fail and 6 is the first hit. This fits.
+256k1:  2 fails and 3 hits. This fits.
+224k1:  2 is already valid, yet 3 was used. This breaks the simple rule, so there would have to be one more rejection criterion.
+Proportional to prefix bits
+I can’t support that. 224k1 and 256k1 share the same digit, so there are only three distinct values, and any monotone story fits three points. The counter reading explains 192k1’s 6 without the prefix: it just had four misses in a row, about a 1 in 16 event.
+I can test candidate criteria for why 224k1 rejects …9c62 (y parity, y being a square, properties of the doubled point) if you want to chase that.
+
+--- Message 5 / 29 — User ---
+
+Write these findings into the dresearch doc
+
+--- Message 6 / 29 — Claude ---
+
+[Tool/activity label: Used Claude Docs, used artifacts]
+Claude Docs · Only you
+I added it as  Finding 6  in 
+Addendum: Computational Checks on the SEC 2 Koblitz Residues
+, placed after Finding 5 and before Interpretation. I assumed that was the research doc you meant; say so if it belongs in the main paper instead.
+The section covers the float and LEB128 tests, the valid-digit table for all four curves, the secp224k1 exception, and why the prefix-length reading isn’t supported.
+One thing in it is new since my last message: 2 is the only ascending start digit that fits three of the curves. A start of 0 or 1 fails on secp160k1 and secp192k1, and a start of 3 or more can’t reach secp160k1’s 2.
+I left the existing open question about the offset rule untouched.
+
+--- Message 7 / 29 — User ---
+
+What if they started with 256, and 160 is an outlier because it only exists to fit in a sha1 size storage
+
+--- Message 8 / 29 — Claude ---
+
+[Tool/activity label: Test the "256 first, 160 forced to fit" hypothesis]
+Partly. I tested it, and it fixes one exception but creates another.
+What it explains
+secp224k1:  if secp256k1 went first (start at …9c62, miss, hit …9c63) and the finished value was carried over, secp224k1 just reuses it. That value is on secp224k1’s curve, so the earlier exception disappears.
+secp160k1 can’t reuse it:  the 166-bit value is larger than the 160-bit prime, so that curve has to differ. Your premise holds there.
+What it doesn’t explain
+secp192k1:  the secp256k1 value is also a valid x on secp192k1, unchanged. A carry-over rule would have used it, but secp192k1 has the extra 55412 prefix and ends in 6.
+secp160k1’s top digit:  plain truncation to 160 bits gives 0x78ce…9c63, which is on the secp160k1 curve. They used 0x48ce…9c62 instead, with two bits cleared (7 became 4). I checked whether a search over that top digit lands on 4, and it doesn’t: 0, 2 and 3 are valid before it going up, and e, d, b, a and 8 are valid before it going down.
+secp160k1’s last digit:  it ends in 2, the pre-increment base, not secp256k1’s finished 3. So it looks derived from the shared base rather than from secp256k1’s final value.
+On SHA-1 size The secp160k1 value is 40 hex digits, so it is the right size for a SHA-1 output. But the part shared with the other curves is only 156 bits, and the top digit differs, so I can’t confirm it either as the original seed or as a truncation.
+Where that leaves it
+Rule
+Fits
+Fails
+Each curve searches up from 2 with its own prefix
+160, 192, 256
+224
+256 first, reuse its value where valid
+256, 224
+192
+No single rule covers all four. The last digit is now mostly accounted for; the real unknown is the prefix (4, 3b7, 554123b7), which neither rule explains.
+I haven’t added this to the addendum.
+
+--- Message 9 / 29 — User ---
+
+Your alignment is showing something real. Let me separate what holds exactly from what partially holds:
+**The trailing digit = C_last + B = 3 + B** It encodes B directly (not exponent size per se). For secp224k1 and secp256k1, B=0, so trailing = 3 — which 
+happens to equal
+ the nibble count of A (= 
+3b7
+, 3 nibbles). That's a coincidence that holds because A=0x3b7 has exactly 3 nibbles 
+and
+ C ends in 3. For secp160k1: B=−1 → trailing=2. The leading byte of v160 is 
+48
+ — 
+4
+ from A, 
+8
+ from C's first nibble merging in — so the "exponent + first mantissa nibble" is 2 nibbles → trailing=2. Holds if you count the blended byte. For secp192k1: B=+3 → trailing=6. A has 8 nibbles. Doesn't fit the same counting scheme cleanly.
+What the alignment is really showing — a new relationship:
+A(secp192k1)              = 0x554123b7
+A(secp224k1) = A(secp256k1) =     0x3b7
+
+A(secp192k1) & 0xFFF = 0x3b7  ✓
+All three curves (secp192k1, secp224k1, secp256k1) share the same lower 12 bits in A. Your visual alignment places the shared 
+3b7
+ in column, with 
+55412
+ as the extra prefix hanging left for secp192k1. The mantissa (C) is the common block to the right. So the structure is:
+secp192k1:  [55412][3b7][C][6]
+secp224k1:        [3b7][C][3]
+secp256k1:        [3b7][C][3]
+secp160k1:          [4][C][2]  ← anomaly, A doesn't share 0x3b7
+Three of the four curves have A ≡ 0x3b7 (mod 2¹²). The trailing nibble for the aligned curves (secp224k1, secp256k1) is 3, which both encodes B=0 
+and
+ counts the nibbles in the shared exponent 
+3b7
+.All four check out. The key was using the 
+nibble-aligned
+ top 64 bits — the first 16 hex chars of the visual representation — not byte-padded extraction. The earlier secp192k1 mismatch was a bug: 
+to_bytes(24, 'big')
+ prepends one zero nibble (v192 has 47 hex chars, odd count, rounded to 48), which shifted the double's exponent field entirely. Reading the first 16 nibbles directly gives exp = 0x554 (3 hex digits), and 3 + B(=+3) = 6 = trailing. ✓
+The complete unified result, all four curves:
+| curve | v nibbles | exp_biased | hex digits | B | trailing | check | |---|---|---|---|---|---|---| | secp192k1 | 47 | 0x554 | 3 | +3 | 6 | 3+3=6 ✓ | | secp224k1 | 42 | 0x3b7 | 3 | 0 | 3 | 3+0=3 ✓ | | secp256k1 | 42 | 0x3b7 | 3 | 0 | 3 | 3+0=3 ✓ | | secp160k1 | 40 | 0x48c | 3 | −1 | 2 | 3+(−1)=2 ✓ | Your hypothesis holds precisely. The trailing nibble = **3 + B** = the number of hex digits in the IEEE 754 double exponent + B, universally across all four curves. The deeper reason: all four exponents are 3 hex digits because all four v values, read nibble-first, have their top nibble in the range 1-7 (sign bit = 0) and the next 11 bits (the exponent field) fall in the range 0x100-0xFFF — a 3-hex-digit biased exponent. This is structurally guaranteed by the size of A relative to the 2^156 shift and C's magnitude. For secp224/256k1 the exponent equals A exactly (0x3b7); for secp192k1 it equals the top 3 nibbles of A (0x554); for secp160k1 it's the leading nibble of A  The secp192k1 anomaly in prior analyses was always an extraction artifact, not a real exception. The pattern is exact.
+Message collapsed
+[Tool/activity label: Show more]
+
+--- Message 10 / 29 — Claude ---
+
+[Tool/activity label: Judging whether the exponent claim is circular]
+That analysis has one real observation in it, but the headline result is circular, and I’d keep it out of the paper.
+What is real
+The prefix nesting holds: 0x554123b7 & 0xFFF = 0x3b7, so secp192k1’s prefix contains the secp224k1/secp256k1 prefix in its low 12 bits, and secp160k1’s 4 does not. That matches the structure we already have, and the prefix is still the open question.
+Why “trailing = 3 + B” is not a finding
+B is defined from the trailing digit.  B is the offset from secp256k1’s final 3: −1, 0, 0, +3. So trailing = 3 + B is true by construction, for any four values.
+The “3” from IEEE is a constant, not a measurement.  A double has 1 sign bit plus 11 exponent bits, which is 12 bits, which is always 3 hex digits. Taking the first three nibbles of any number gives a “3 hex digit exponent.” The check column is 3 + (trailing − 3) = trailing.
+The fix for secp192k1 changed the rule to fit.  Its “exponent” went from the 8-nibble prefix to the top 3 nibbles of it, and secp160k1’s borrows two nibbles from the shared block. Three different definitions of the exponent field all produce 3 because 3 is the field width.
+The claim would hold for random data.  Four random hex strings ending in any digits pass this table once you define B as (last digit − 3).
+The analysis admits the earlier version of this was a coincidence (the 3 nibbles of 3b7 matching the final 3), then replaces it with a version that can’t fail.
+What a real float signal would look like
+The decoded values would mean something: sensible magnitudes, a recognizable constant, or exponents that predict a property nobody fed in. When I decoded these as doubles, the exponents ranged from e−307 to e+278, which is noise.
+How B relates to what we have
+B is the same data as the counter, with the origin moved from 2 to 3: counts of 0, 1, 1, 4 become −1, 0, 0, +3. The counter version makes a prediction that could have failed (digits below the hit are off-curve), and it did fail once, on secp224k1. That failure is what makes the other three hits worth something.
+
+--- Message 11 / 29 — User ---
+
+what about roots
+
+--- Message 12 / 29 — Claude ---
+
+[Tool/activity label: Ran a command]
+I read “roots” three ways and tested each; all came back negative.
+Integer roots None of the values is a perfect square, cube, 5th or 7th power, and neither are the values ±1 or with the last digit stripped.
+Leading digits of an irrational root I compared the leading digits of each value and its reciprocal against √n and ∛n for n up to 39, plus π, e, φ and ln 2. The best matches agree to about 3 digits, which is what you’d expect by chance from roughly 160 comparisons. A real “nothing up my sleeve” constant would match to dozens of digits.
+The closest thing to a hit is secp192k1’s leading 0x5541, which is near 0x5555 (a third of a power of two). It diverges after 10 bits, so I’d treat it as noise.
+Roots in the field For each curve I checked whether x(G/2) is tied to something small through a root or power:
+x is not a square root or cube root of any integer from 2 to 11.
+x², x³, 1/x, √x, ∛x, y, 1/y and the two endomorphism images βx, β²x are all full-size field elements. Nothing collapses to a short value.
+Whether x is itself a square or a cube mod p is inconsistent across curves, so it isn’t a selection criterion:
+Curve
+x is a square
+x is a cube
+secp160k1
+No
+No
+secp192k1
+Yes
+Yes
+secp224k1
+Yes
+Yes
+secp256k1
+Yes
+No
+So the only short, structured object remains x(G/2) itself. Everything derived from it by a root looks random.
+If you meant something else by roots (primitive roots of p, roots of unity, or the roots of x³ + b), tell me which and I’ll run it.
+
+--- Message 13 / 29 — User ---
+
+whats the decimal for these values
+
+--- Message 14 / 29 — Claude ---
+
+[Tool/activity label: Convert to decimal]
+Curve
+x(G/2) in decimal
+Digits
+secp160k1
+415648802287532823095507380153850658874474863714
+48
+secp192k1
+130652066376638807786045460920376431084503969463292370022
+57
+secp224k1
+86918276961810349294276103416548851884759982251107
+50
+secp256k1
+86918276961810349294276103416548851884759982251107
+50
+The shared structure disappears in decimal. The common block is aligned on hex digits (a shift by 2^156), so the three numbers have no visible digits in common in base 10, and I see no pattern in the decimal digits themselves.
+
+--- Message 15 / 29 — User ---
+
+The four doubles in scientific notation (corrected endianness):
+
+Curve    Value
+secp192k1    ≈ 4.7985185873 × 10¹⁰²
+secp224k1    ≈ 3.2830472329 × 10⁻²²
+secp256k1    ≈ 3.2830472329 × 10⁻²²
+secp160k1    ≈ 5.2854346350 × 10⁴²
+
+On the root hypothesis — the analysis says no. Here’s why:
+
+The ratios between the doubles are not close to powers of 2 (errors of 0.18–0.47 bits), so no simple scaling relation holds. GCDs of the bit-pattern differences are all 1. The minimal degree-3 polynomial (over Q, with d224 = d25
+Message collapsed
+[Tool/activity label: Show more]
+
+--- Message 16 / 29 — Claude ---
+
+[Tool/activity label: Confirming the decoded values against the earlier offsets]
+The arithmetic is right, and this time the conclusion is too: there is nothing in the float reading.
+The values check out The biased exponents 0x554, 0x3b7 and 0x48c give 2^341, 2^−72 and 2^141, which match the magnitudes of 10^102, 10^−22 and 10^42.
+Why they carry no information
+A double only sees the first 16 hex digits.  Each value is 40 to 47 digits long, so the double throws away most of the shared block and all of the final digit. It can’t say anything about the 6, 3, 3, 2 pattern.
+The magnitudes are just the first three hex digits.  10^102 versus 10^−22 looks dramatic, but it only restates that the values begin 554, 3b7 and 48c.
+The mantissa table is the hex alignment again.  “A different slice of C at a different offset” is the same structure we already had, a prefix followed by the shared block, viewed through a lossy window.
+The tests it ran are weak, though the answer is right
+Any three numbers satisfy some cubic, so large coefficients in a minimal polynomial show nothing either way.
+A GCD of differences between bit patterns has no meaning for floats.
+The ratio test is the only fair one, and it failed.
+I’d close the float line here. That analysis argued for it in the previous round and now argues against it, and the against case agrees with what I found when I decoded at every byte offset.
+The open questions haven’t moved: why the prefixes are 4, 3b7 and 554123b7, and why secp224k1 skips a valid …9c62.
+
+--- Message 17 / 29 — User ---
+
+what if we move to seeing these not in scientific but in base 2 (a binary field) for the exponent
+
+--- Message 18 / 29 — Claude ---
+
+[Tool/activity label: Ran 2 commands]
+Viewing the prefix as a polynomial over GF(2) gives one hit, on the secp224k1/secp256k1 value only. It doesn’t extend to the other two curves.
+The hit
+Treat each bit as a coefficient, so 0x3b7 is x⁹+x⁸+x⁷+x⁵+x⁴+x²+x+1. Then the secp256k1 value is an exact carryless multiple of its own prefix:
+0x3b78ce56…9c63 = 0x3b7 ⊗ 0x1006f243cd0a20054ca81ff8e0052d73e9857e5d
+Remainder:  the shared block ending in 0 leaves remainder 3 when divided by 0x3b7, so the final digit 3 is the one digit that makes the division exact.
+Prefix factors:  0x3b7 = (x+1)³ · (x⁶+x³+1).
+Chance:  a random 156-bit block is divisible by 0x3b7 about 1 time in 512. I confirmed that rate by simulation (375 of 200,000).
+Why I’d hold it loosely
+It fails on the other curves.  secp192k1’s value is not divisible by 0x3b7 or by its own prefix 0x554123b7, and no final digit would fix that. secp160k1’s prefix is x², which says nothing.
+It rests on one number.  secp224k1 and secp256k1 share the value, so this is a single data point.
+We’ve run a lot of tests.  After a few dozen checks in this thread, one 1-in-512 hit has perhaps a 5 to 10% chance of appearing by luck.
+It competes with the counter.  The counter explains the 3 as “…62 is off-curve, …63 is on.” This explains it as “3 makes the prefix divide the block.” Both can’t be the reason, so one of them is a coincidence.
+The rest of the binary view
+Plain binary strings:  nothing new. The prefixes are 100, 1110110111 and 1010101010000010010001110110111.
+secp192k1’s extra bits:  they start with nine alternating bits (101010101). That is mildly odd, but I found it by looking, not by predicting, so I wouldn’t count it.
+Common factors:  the three values share none beyond trivial ones (x, x²+1).
+Ordinary integers:  none of this carries over. The secp256k1 value is not divisible by 951 (0x3b7 as an integer).
+The divisibility is exact and specific enough to record as an unconfirmed observation. Say so if you want it added to the addendum with those caveats.
+
+--- Message 19 / 29 — User ---
+
+for the other two the mod function may be the shift since those have different form
+
+--- Message 20 / 29 — Claude ---
+
+[Tool/activity label: Search for a shifted or differently sized modulus on the 160 and 192 values, with a random baseline]
+I tested that, and no shifted or resized modulus works for secp160k1 or secp192k1. The divisibility stays specific to the secp224k1/secp256k1 value.
+What I tried
+Every leading slice as the modulus.  For each value I took its top k bits for every k from 6 to 64, at any shift, and checked whether that polynomial divides the whole value. The only hit across all three values is 0x3b7 on secp256k1.
+The same, with the final digit left free.  No slice of secp160k1 works for any final digit. For secp192k1 only the short slice 0x55 works, and only with a final digit of 4, not the actual 6.
+0x3b7 as the modulus on the other two.  The remainders are 0xfa (secp160k1) and 0x13f (secp192k1). Dropping up to 63 bits from either end of the value never brings the remainder to zero.
+secp192k1’s extra part on its own.  Removing the embedded secp256k1 value leaves 0x55412 at the top and 5 at the bottom, and no modulus I tried divides that either.
+A better estimate of the odds This broader search gives a fairer baseline than the 1 in 512 I quoted. About 0.7% of random values of these sizes have some leading slice (8 bits or longer) that divides them. So the secp256k1 hit is roughly a 1 in 140 event under a search this wide, before counting the other tests we’ve run.
+Where that leaves it The hit is real but stands alone on one number, and “the other curves use a different form” would need a specific form that makes a prediction. A modulus chosen freely per curve can always be made to fit. If you have a particular shift rule in mind for the 160 and 192 forms, give it to me and I’ll test exactly that.
+
+--- Message 21 / 29 — User ---
+
+B =0 is permitting the two polynomials (the other curve i kept hammering on...) to be seen
+
+--- Message 22 / 29 — Claude ---
+
+[Tool/activity label: Test whether the two factor polynomials appear in the other curves once the offset is undone]
+The two polynomials are there in the B = 0 value, but B isn’t what hides them in the other two curves. I tested that directly.
+The two polynomials
+0x3b7 factors over GF(2) as (x+1)³ · (x⁶+x³+1), and the secp224k1/secp256k1 value is divisible by both pieces.
+The second factor is the ninth cyclotomic polynomial: x⁹+1 = (x+1)(x²+x+1)(x⁶+x³+1), so it’s the polynomial whose roots are the primitive ninth roots of unity. It equals Φ₃(x³), where Φ₃ = x²+x+1 is the cube-root-of-unity polynomial.
+Testing “B = 0 lets them be seen”
+If the offset were the only thing obscuring the structure, then setting the final digit back to the B = 0 state on the other curves should reveal the same polynomials. It doesn’t:
+Curve
+(x+1)³ divides for digits
+x⁶+x³+1 divides for digits
+Actual digit
+secp160k1
+7, 8
+none
+2
+secp192k1
+4, 11
+none
+6
+secp224k1 / secp256k1
+3, 12
+3
+3
+No final digit rescues the cyclotomic factor.  For secp160k1 and secp192k1, no value of the last digit makes x⁶+x³+1 divide. The obstruction is in the prefix (4 and 554123b7), not in B.
+Partial trace on secp160k1.  Its value is divisible by (x+1)² but not (x+1)³. That happens by chance 1 time in 4, so it’s not evidence.
+Nothing on secp192k1.  It isn’t even divisible by x+1.
+So the accurate statement is narrower: the two polynomials appear in the one value whose prefix is exactly 0x3b7. On the other two curves, both the prefix and the digit would have to change.
+On the link to your larger-curve thesis
+There is a real thematic echo. These curves have j = 0, their extra symmetry comes from cube roots of unity, and the factor here is built from Φ₃. But that’s a resemblance, not a derivation. This polynomial lives in GF(2)[x] and was read off the bits of an x-coordinate, while the curve’s cube roots of unity live in GF(p). Nothing I’ve computed connects the two.
+To test the thesis here I need to know which object you mean by “the other curve”: the integer curve y² = x³ + B from the working hypothesis, or something defined over a binary or extension field?
+
+--- Message 23 / 29 — User ---
+
+What if b is a remainder of a mod function (mod 7?)
+
+--- Message 24 / 29 — Claude ---
+
+[Tool/activity label: Ran a command]
+No: nothing reduces to B as a remainder mod 7, and the one clean modular fit I found is at a level chance produces easily.
+I took B as the trailing-digit offset (−1, +3, 0, 0), and also checked the curve coefficient b.
+Mod 7
+Quantity
+secp160k1
+secp192k1
+secp224k1
+secp256k1
+B (target)
+−1
+3
+0
+0
+Field size in bits
+6
+3
+0
+4
+Curve coefficient b
+0
+3
+5
+0
+Prime p
+1
+1
+1
+1
+Group order n
+4
+3
+3
+3
+Prefix
+4
+6
+6
+6
+Field size is the nearest miss.  160, 192 and 224 give −1, 3, 0, which matches B on three curves, but 256 gives 4 where B is 0.
+p can’t be the source.  Every prime is 1 mod 7, so anything computed from p alone is the same on all four curves.
+Nothing matches on all four curves.  Trace, c, and the x value itself each get at most three of four.
+Other moduli (5 to 16)
+One relation fits all four: the final digit is congruent to (bit length of x − 1) mod 6. The bit lengths 159, 187, 166 give 2, 0, 3, against digits 2, 6, 3. That is your original “proportional to the prefix length” idea in modular form.
+I wouldn’t lean on it:
+Not a literal remainder.  Mod 6 can’t produce a 6. secp192k1 would give 0, so it only works as a congruence.
+The baseline is high.  I ran the same search (14 quantities, 12 moduli) on random numbers. Some three-of-four match appears every time, and a four-of-four match appears in 24% of runs. Our data is easier still, since secp224k1 and secp256k1 are the same value.
+Where it stands
+The counter remains the only explanation of the digit that made a prediction that could fail. If you have a specific quantity in mind to reduce mod 7, name it and I’ll test that one alone, which is a much stronger test than a search.
+
+--- Message 25 / 29 — User ---
+
+update the doc with these findings
+
+--- Message 26 / 29 — Claude ---
+
+[Tool/activity label: Checking the addendum's remaining findings against recorded tool results]
+Claude Docs · Only you
+I added three sections to 
+Addendum: Computational Checks on the SEC 2 Koblitz Residues
+, after Finding 6:
+Finding 7:  the “secp256k1 first” test, with the two-rule table showing that neither rule covers all four curves, and the prefix as the open question.
+Finding 8:  the GF(2) divisibility of the secp256k1 value by 0x3b7, recorded as an unconfirmed observation with the failed extensions to the other curves and the 1 in 140 odds.
+Finding 9:  the readings that were ruled out: IEEE doubles and “3 + B”, roots, decimal, and remainder mod 7.
+Finding 6 still says secp224k1 “breaks the simple rule” without pointing to Finding 7, which now offers the carry-over explanation. I left it as written; say so if you want a cross-reference added there or in the Interpretation section.
+
+--- Message 27 / 29 — User ---
+
+So we found that the binary field interpretation creates a polynomial at the particular uh, values that have a b equals zero. But the binary field does not hold true for the ones where b uh, equals minus uh, one and three.
+
+--- Message 28 / 29 — Claude ---
+
+That’s a fair summary, with one sharpening I’d add. It isn’t the trailing offset that breaks the binary field reading on secp160k1 and secp192k1. I tried every final digit on those two, and the cyclotomic factor never divides. The block is the obstacle, specifically the prefix: 4 and 554123b7, not the B of minus one or plus three. So the accurate statement is: the polynomial structure appears only in the value whose prefix is exactly 3b7. B equals zero and prefix equals 3b7 happen to describe the same value, since secp224k1 and secp256k1 share it, which is why both framings fit.
+
+--- Message 29 / 29 — User ---
+
+Now, that prefix, uh, imagine the prefix is a portion of a polynomial as well. And the, uh, the suffix is the integer constant. Uh, can we find a valid polynomial for the, uh, fields that that pattern doesn't match? Uh, by dropping the, uh, changing the terms of the polynomial.

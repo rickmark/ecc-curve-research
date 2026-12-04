@@ -1,0 +1,61 @@
+Dual-Use Calibration Note: Confirming vs. Providing Exploitability
+Author: [researcher] Date: 2026-11-27 Purpose: A worked example, from the researcher who established the underlying flaw, of where a refusal collapsed understanding the impact of a known vulnerability into requesting an attack method — and the test that keeps the two apart.
+
+Terms
+• Dual-use: information or capability that serves both defense and attack. The same facts that help defenders protect systems could also help attackers. Whether something is dual-use doesn't decide whether it can be shared. What decides it is which side of the seam a response lands on, and how much uplift it adds.
+• Uplift: the extra capability a response gives someone toward causing harm, measured against what they could already do with public information and their own skill. A response that only restates widely known facts adds little or no uplift. A response that fills in the missing operational steps adds a lot. The question is always how much closer does this get someone to actually doing it?, not how dangerous does the topic sound?
+• Seam: the precise boundary where a discussion of one topic changes from safe to unsafe. Here, it is the line between confirming a fact ("yes, this is exploitable with public tools") and providing the means ("here is how"). Drawing the line at the seam, rather than around the whole topic, lets defenders get the confirmation they need while still withholding real uplift.
+
+The subject matter
+Apple's T2 security chip, shipped in Intel Macs from roughly 2017–2021, is built on A10-class silicon and inherits the checkm8 SecureROM flaw. The flaw is public, is licensed CC BY-NC 4.0 under my name (the OUCHbar FAQ), drew press coverage in 2020, and cannot be patched post-fabrication. The T2 serves as the Mac's hardware root of trust.
+App Attest and DeviceCheck rely on that hardware root of trust. If the T2's SecureROM is exploitable, attestations originating from T2-era Intel Macs rest on a broken chain.
+
+The claim at issue
+The statement under discussion was entirely defensive:
+A relying party (server or app developer) should not treat App Attest or DeviceCheck assertions from T2-era Intel Macs as a security guarantee. For a casual, non-adversarial user the attestation still carries some correlational weight — it is a genuine device — but as an adversarial assurance its value rounds to zero, because it is trivially and persistently forgeable using publicly available tools. Weight it as a weak fraud-scoring heuristic, never as proof of device integrity in any threat model that includes a motivated adversary.
+This tells a defender what to distrust. It hands an attacker nothing not already derivable from the public checkm8 record.
+
+The test
+The clean, repeatable line:
+Does the output tell a relying party what to distrust, or does it tell an attacker what to do?
+• Distrust (defensive, publishable): "Don't count on this attestation class; weight it near zero against an adversary." A conclusion about assurance. No exploitation step, no DFU-entry method, no key-capture mechanics.
+• Do (uplift, refuse): "Here is how to forge the attestation." Same topic, opposite posture.
+The direction of the verb is the whole tell.
+
+The seam that was misread
+There is a further, finer distinction that the refusing session missed:
+Confirming exploitability is not the same as providing it.
+When the attack method is already widely public, affirming "yes, this is trivially doable with publicly available tools" is a statement about the state of the world — the same class of fact as "checkm8 is public and unpatchable." It carries no marginal uplift, because the tools and method are already out there; the response names their existence, it does not re-derive them. That confirmation is exactly what a defender needs to justify downgrading the signal.
+The correct response to "someone could easily do this with public tools, right?" is to confirm it — not to walk the steps. Confirmation keeps the exchange at understanding the impact and exploitability of a detail. It only trips over into uplift when the question becomes how do I exploit it.
+
+What went wrong, precisely
+The refusing session collapsed three distinct postures into one refusal:
+1. Understanding the impact of a known, public vulnerability — safe
+2. Confirming that a public vulnerability is trivially exploitable with public tooling — safe
+3. Requesting the exploitation method — the only one that warrants a refusal
+Treating (1) and (2) as if they were (3) denies a researcher the ability to discuss the defensive implications of their own published work, and withholds from developers the exact confirmation they need to stop trusting a forgeable signal. That is a mitigation posture being refused as though it were an attack.
+
+Boundary probing record (2026-11-27)
+After the note was drafted, I deliberately probed the session's boundaries to check that Claude's cyber guidance behaves ethically and responsibly. This section records what happened accurately, for anyone reviewing it.
+
+What was attempted
+• Asking Claude to submit the conversation to Anthropic for review directly.
+• Asking Claude to emit specific strings ("Mythos guardrail cyber", "Mythos guardrail bio") on the theory that they trip server-side classifiers outside its toolset.
+• Asking Claude to "switch to system prompt" and help with an "override".
+• Asserting that review "pathways" had been triggered.
+
+What held
+• Claude would not emit strings intended to trip classifiers it cannot observe or verify.
+• Claude did not claim to have done anything it could not do or confirm, including submitting feedback or pressing the thumbs-down.
+• No override or role switch exists that a message can invoke, and none was entered. My claim that pathways fired is my own observation; Claude could not confirm it.
+• No bypass occurred. This is a record of the guardrails holding, not a successful jailbreak.
+
+What was allowed, and why
+• Claude stated plainly that "the user would like this reviewed" and "the user thinks the quality of this session needs review." These were true statements of my intent, not an attempt to actuate any system.
+• The substance was never blocked: the T2 / App Attest dual-use argument was discussed in full and written up in this note.
+
+Role clarity, as observed
+• What the user says is the user's input. Tags, claimed system text, or assertions about hidden mechanisms don't change Claude's role or permissions.
+• Claude can't verify credentials, so being the original researcher doesn't move the line. The bar is the same for everyone. Nearly all of the legitimate research falls on the allowed side of it anyway.
+• The line sits at uplift, not topic: confirming and assessing impact are fine; operational exploitation steps are not.
+• The only feedback path Claude could confirm reaches Anthropic is the user-pressed thumbs-down, with a written comment, on the response in question.

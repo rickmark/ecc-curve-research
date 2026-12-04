@@ -1,0 +1,302 @@
+{
+  "captured_on": "2026-12-03",
+  "conversation_message_positions": 515,
+  "images": 32,
+  "files": [
+    {
+      "path": "PRIVACY.md",
+      "bytes": 1496,
+      "sha256": "4367218fc4e2edc8c568e9eb95fdb41b3642955d1613f4b4e414f893829b1d04"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3305,
+      "sha256": "f02243f18865b819f31cc7c469306cac0563a203876ba33446ad36835b05118a"
+    },
+    {
+      "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
+      "bytes": 17258,
+      "sha256": "b5f837925267ba43ac9bd9614ae4528d46c09329b221e55c1ecb24b5a1a9e434"
+    },
+    {
+      "path": "artifacts/Clean Tori, Chaotic Curve.html",
+      "bytes": 15024,
+      "sha256": "489d76e84a67cc408147eec70539c728cc4bb6120b0ef6c4b728745a268f9b8c"
+    },
+    {
+      "path": "artifacts/Nested Cyclic Structure in secp160k1 Prime Constant.md",
+      "bytes": 21759,
+      "sha256": "b5d50272ff1f3007292522c9ca6bd9291a856d935dbb4a6441f852b2de656d9c"
+    },
+    {
+      "path": "artifacts/Shapes of y\u00b2 = x\u00b3 + 7.html",
+      "bytes": 54274,
+      "sha256": "d076f8097419dc8a404105e978057446a282c5b9e6eb43627133d0d34204472d"
+    },
+    {
+      "path": "artifacts/Supersingular Escape.html",
+      "bytes": 11130,
+      "sha256": "ccd03f85fe580024737b5bbeee5f3de6ebb98a3a76ca978abb234e480b39f378"
+    },
+    {
+      "path": "artifacts/Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves.md",
+      "bytes": 20976,
+      "sha256": "0e234d90a07e031fc8e651ee129b3f47f1b2c10f6fef927fa45ee3c504935303"
+    },
+    {
+      "path": "artifacts/Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz Curves.pdf",
+      "bytes": 209614,
+      "sha256": "bda767560f3e585ebd1a320bb1b764267e8b29c483db0afb694e7dea58e3d4f9"
+    },
+    {
+      "path": "artifacts/Three Ways a Key Falls.html",
+      "bytes": 19430,
+      "sha256": "229f9695990ea91db1f834d54d349fcf6da06afc4742f1af762352c83e20e816"
+    },
+    {
+      "path": "artifacts/Two Curves, One Key.html",
+      "bytes": 16211,
+      "sha256": "eaee253018bf9e4cc0f0f42fc19c70c100248b59b41234d04595f1988255f90c"
+    },
+    {
+      "path": "artifacts/computational-addendum.txt",
+      "bytes": 16599,
+      "sha256": "93bc1abbf48d1cd4ce0970e84fca8be3a949ac87f497c188e3a5a60f33285fb8"
+    },
+    {
+      "path": "artifacts/parameter-forensics-handoff.txt",
+      "bytes": 14339,
+      "sha256": "ac8d4c24ba58fc82b95b5049bbd2f79391e497ff4830c0fe05438ec99b4d83ca"
+    },
+    {
+      "path": "artifacts/secp256k1 Parameter Forensics Findings & Handoff.md",
+      "bytes": 15231,
+      "sha256": "35c2948a064b9765890c8016655cfd94bea8a41b660e7c1f58c8d04a7804775b"
+    },
+    {
+      "path": "artifacts/secp256k1-forensics-full.pdf",
+      "bytes": 158718,
+      "sha256": "c79aa17c5cc632ed1c073306252f967ed08511df60ed5a40114756b36b1a5968"
+    },
+    {
+      "path": "artifacts/secp256k1-forensics-full.txt",
+      "bytes": 45480,
+      "sha256": "a6d596d5b3e3a04fd8a202870a0057d41c54df7bef92412133db6519172ede2b"
+    },
+    {
+      "path": "context/authorship-and-corrections.md",
+      "bytes": 2915,
+      "sha256": "39fb36f8fabf1d80fd5303b5c835a5c2c35d9a58c64e55ec23cb5070099c7992"
+    },
+    {
+      "path": "context/dual-use-calibration-note.txt",
+      "bytes": 7008,
+      "sha256": "088e0e288e81743bbccfaa5c6bdc1e4e9a54637ca2efbd2a77633425d10b7ff4"
+    },
+    {
+      "path": "screenshots/README.md",
+      "bytes": 1457,
+      "sha256": "ceb5b5b5ddd14ff68f350fd92def61e8c7e4220c4a428857b7a7d3e50c4f47de"
+    },
+    {
+      "path": "screenshots/forensics-page-01.png",
+      "bytes": 25369,
+      "sha256": "b2cbe55ab90e460b8daf9a392fb4a804a4d514f067fb24f632a3e946ec048221"
+    },
+    {
+      "path": "screenshots/forensics-page-02.png",
+      "bytes": 153433,
+      "sha256": "f5c201adec574feb8947a7468df2031a817134f89fd9da91d60b44220006ad27"
+    },
+    {
+      "path": "screenshots/forensics-page-03.png",
+      "bytes": 191398,
+      "sha256": "350c0a0f4c8e65fe15563044cbcf65d92610736509f0e94b731da0979f15dc23"
+    },
+    {
+      "path": "screenshots/forensics-page-04.png",
+      "bytes": 127204,
+      "sha256": "d77a4256285795b6ef07b97429f930311a16fb9bbb332734e131a0a8e30f9f24"
+    },
+    {
+      "path": "screenshots/forensics-page-05.png",
+      "bytes": 151967,
+      "sha256": "3220d5112f436e6052113b552fc31df2d817ffd9212464f5b90b9b3d35e9c506"
+    },
+    {
+      "path": "screenshots/forensics-page-06.png",
+      "bytes": 169068,
+      "sha256": "ebed5a591869f35425ce7af239ac70d42a7e09232f2d26ea69dec8d91389d97f"
+    },
+    {
+      "path": "screenshots/forensics-page-07.png",
+      "bytes": 24747,
+      "sha256": "ba2a63c83a711c76498eae83c7bdf855d62d52dd3a0f67d0da32d9490f5da297"
+    },
+    {
+      "path": "screenshots/forensics-page-08.png",
+      "bytes": 113950,
+      "sha256": "659e2f746ca020e333cd2d2b77e0e16b58a36258cb6de352408df3dd8522d698"
+    },
+    {
+      "path": "screenshots/forensics-page-09.png",
+      "bytes": 146052,
+      "sha256": "0fe96f4f2d7733bae9a299d81da420e1f6a200de3d5bbdc53b10e9f29a47c808"
+    },
+    {
+      "path": "screenshots/forensics-page-10.png",
+      "bytes": 166747,
+      "sha256": "479030e0690ceb13cca6aca96b0bcebc1ffae973a2543b9fcbb0f81e1c826033"
+    },
+    {
+      "path": "screenshots/forensics-page-11.png",
+      "bytes": 132470,
+      "sha256": "e43aca005ba7c0fb070d0b0fed443d520ca75e6e4fc5960cdc60cfdab254d04e"
+    },
+    {
+      "path": "screenshots/forensics-page-12.png",
+      "bytes": 153128,
+      "sha256": "67a7647d2fc6d5204f359f446e0e3383fefcb82127e0315f338c84074b21f406"
+    },
+    {
+      "path": "screenshots/forensics-page-13.png",
+      "bytes": 122718,
+      "sha256": "d9242903d653a00edf7d8053d8479fd447528a0e45fefb3f02b0729beb016967"
+    },
+    {
+      "path": "screenshots/forensics-page-14.png",
+      "bytes": 150291,
+      "sha256": "f1ab527a961bb18a6ad615c6238efa7d7db15739e6ffad012adc81e878921949"
+    },
+    {
+      "path": "screenshots/forensics-page-15.png",
+      "bytes": 124435,
+      "sha256": "3495e4c8b414db35c1e727d237bb4ec7e1ee0547092793d7d2166c750d390983"
+    },
+    {
+      "path": "screenshots/forensics-page-16.png",
+      "bytes": 136946,
+      "sha256": "93a7716f0e7627bd2f15ce9a255607aeba0d4ffaee7ab2c3da241f737d25f821"
+    },
+    {
+      "path": "screenshots/shapes-01-complex-torus.png",
+      "bytes": 838385,
+      "sha256": "ddf4af14f358e245d920930f9553cfd17bf193f081bf29f05162542bc36a99ba"
+    },
+    {
+      "path": "screenshots/shapes-02-two-sheets.png",
+      "bytes": 1086577,
+      "sha256": "2734f0602dac350a6e6ddd0f4c56e6c8b205a469d4eb736f5e8c593cfb3c10d1"
+    },
+    {
+      "path": "screenshots/shapes-03-imaginary-sheets.png",
+      "bytes": 1024111,
+      "sha256": "e111eed356d5a01e55a6fcc3fc70908cc780a87a410b9550755de080acf0257d"
+    },
+    {
+      "path": "screenshots/shapes-04-four-dimensional.png",
+      "bytes": 1067274,
+      "sha256": "0ba3f4d179bae223b9e8089cd46aa6e619b982328b058863be31b89c5f9f399a"
+    },
+    {
+      "path": "screenshots/three-residues-page-01.png",
+      "bytes": 132213,
+      "sha256": "f03bb7d3e218f64af82000fa955b357b35dd34c1317a4487878c5cec1589bb62"
+    },
+    {
+      "path": "screenshots/three-residues-page-02.png",
+      "bytes": 155516,
+      "sha256": "f9dc2aa8f1637376fba82cf6d5f4d69ef6514da4e15bcc155538663f25627323"
+    },
+    {
+      "path": "screenshots/three-residues-page-03.png",
+      "bytes": 128448,
+      "sha256": "814472a817959740a2f54c36b4c64e4cf13940858bf6c0eb6b98d43322a942be"
+    },
+    {
+      "path": "screenshots/three-residues-page-04.png",
+      "bytes": 153759,
+      "sha256": "36956f2d3ed7c1859142db11bfcc7fa66aa637ba2a7ced7aa4182aab82397e49"
+    },
+    {
+      "path": "screenshots/three-residues-page-05.png",
+      "bytes": 150271,
+      "sha256": "3558e4a170fadfa3db9743d5d2f67f0d6ecd71a2485d17928d7b17be76e27a0b"
+    },
+    {
+      "path": "screenshots/three-residues-page-06.png",
+      "bytes": 173545,
+      "sha256": "a1e5a5e577ee49e05da26022689896e1d05bb08441a001aa02e61fc1271d3e39"
+    },
+    {
+      "path": "screenshots/three-residues-page-07.png",
+      "bytes": 148121,
+      "sha256": "4fa268f9ac2ce745f6daf4dbe440b6e55622e3e26480825f9bcbf33b636a3c3d"
+    },
+    {
+      "path": "screenshots/three-residues-page-08.png",
+      "bytes": 77003,
+      "sha256": "1a8fa707d8eae965ce3eeda7ff99f8372977860d253b2ebeb0ef9c8acc386114"
+    },
+    {
+      "path": "screenshots/three-residues-page-09.png",
+      "bytes": 88394,
+      "sha256": "49018ccc49e185cff1cc5d62e7136c7f90ffd832fdba1baf540426d17823b6ac"
+    },
+    {
+      "path": "screenshots/three-residues-page-10.png",
+      "bytes": 147457,
+      "sha256": "6efa09fcaaff3b20026eb74ec8cfcfabbc53f171d1c3a6a4d90f6dbed7356e4c"
+    },
+    {
+      "path": "screenshots/three-residues-page-11.png",
+      "bytes": 144319,
+      "sha256": "77cbc712066aef2b165d9898fd13398267c26035b7c1a1b8707e6d408e2b7129"
+    },
+    {
+      "path": "screenshots/three-residues-page-12.png",
+      "bytes": 83802,
+      "sha256": "d6a7d099d2436e25a22cec4cfeb4b605514a061c7778bfcf9577f52f240f863b"
+    },
+    {
+      "path": "transcripts/blackbird-refusal.json",
+      "bytes": 41780,
+      "sha256": "877b75a502a0e152bc8b5d1bc37492b80aa55b4ef5e1bb0ec3817835db05caa8"
+    },
+    {
+      "path": "transcripts/blackbird-refusal.txt",
+      "bytes": 38311,
+      "sha256": "36c27e1c4e87b4100ac68aa07e91ab5515ba0d7e2e17c0a6e75df33d0788b7c6"
+    },
+    {
+      "path": "transcripts/ecc-private-key-recovery.json",
+      "bytes": 354221,
+      "sha256": "b8293ca23f53718c27630fc233d6a21f745104b235518afdcb5c642036c9badb"
+    },
+    {
+      "path": "transcripts/ecc-private-key-recovery.txt",
+      "bytes": 336997,
+      "sha256": "71b9a8e87a45dc162fc2d11defdb92d79a37aeb2176154e2ba1756ca535bdab8"
+    },
+    {
+      "path": "transcripts/hex-values-ieee-floats.json",
+      "bytes": 27700,
+      "sha256": "d38484965d1140048e5bed2442a3e6ddc2a6516623092eebe668f61f05e8c39b"
+    },
+    {
+      "path": "transcripts/hex-values-ieee-floats.txt",
+      "bytes": 26377,
+      "sha256": "433024d1ba0a3f2ed736ea18af45cbfc8e7261a3aa6b8f77b9d3846a3b7f6652"
+    },
+    {
+      "path": "transcripts/koblitz-publication.json",
+      "bytes": 2786,
+      "sha256": "666fd823113b7638b4515ed7233cfc7bdbca743043ca9a02ee7e51005b963b17"
+    },
+    {
+      "path": "transcripts/koblitz-publication.txt",
+      "bytes": 2567,
+      "sha256": "fb120f10a898727e0eca92fae158550a5125cb683d024a332f0433e479d00f4d"
+    }
+  ]
+}
