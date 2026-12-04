@@ -68,6 +68,33 @@ inventory consequence, consistent with the archive's own point that the four Kob
 family produced by one procedure. It is not a published statement that the Koblitz curves are broken,
 and it names no mechanism.
 
+## "Verifiably random" verifies less than it sounds
+
+P-256's "r1" family is the one with a published generation story, so it is worth stating what that
+story does and does not guarantee. Two gaps turn it into an audit trail rather than a guarantee that
+the curve was not chosen.
+
+- **The seed pins `b`, not the seed's provenance.** The procedure requires `r · b² ≡ a³ (mod p)`
+  with `r` from `SHA-1(SEED)`, so `b` is checkable against the seed. But a designer who knew a weak
+  curve class could grind seeds — one 160-bit SEED after another, each a fresh SHA-1 output and a
+  fresh `b` — until the derived curve landed in that class, then publish the winning seed as a
+  nothing-up-my-sleeve constant. An unexplained 160-bit seed with no stated derivation is exactly
+  what such a search produces. This is the standard NIST-curve rigidity critique (Bernstein and
+  Lange, SafeCurves, https://safecurves.cr.yp.to/rigid.html).
+- **The seed pins only `b`; the generator is free.** The base point `G` sits outside the procedure,
+  chosen at will with no published derivation. Even taking the seed at face value, the verifiable
+  story covers the curve coefficient and stops there — the generator, the object this archive
+  reconstructs for the k1 curves, is undocumented on the r1 curves too. In a prime-order group the
+  choice of `G` is not itself a discrete-log trapdoor (see the main transcript's message 124), so
+  this is a provenance gap, not a demonstrated break.
+
+The upshot: an output of a hash whose input is unjustified, plus a generator chosen freely, leaves
+"verifiably random" demonstrating only that `b` follows from a seed — not that the seed or the
+generator was honest. It is the same "what chose these exact values" question this archive raises for
+the k1 curves, arriving on the family that was supposed to already have an answer. secp256k1 ships no
+seed at all: SEC 2 gives it no verifiable-randomness derivation, so its generator provenance is
+reconstructable only after the fact, which is the work in these papers.
+
 ## What would move this from inference to evidence
 
 Unchanged from the correlation note: a specified map, its inputs and assumptions, a reproducible
