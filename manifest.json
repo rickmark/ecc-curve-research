@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5191,
-      "sha256": "243dcba1fd954120178b76350625ac8ee2b0685cb559af003e6836eadee9493c"
+      "bytes": 6866,
+      "sha256": "bc19e6ffd0e4e8b23325af7b0b1996f6b078ccba72b8508c5152bcfbbb701df9"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
@@ -526,8 +526,8 @@
     },
     {
       "path": "context/correlation-2026-12-04.md",
-      "bytes": 23228,
-      "sha256": "32b7cf8c4d061ee0ca2cc28f1caba8812ff6b9e512933981f495c189e1f7c133"
+      "bytes": 24017,
+      "sha256": "db0f28342224861693568737b777ccbd23307e1441b4089ad5aa35c062e74a86"
     },
     {
       "path": "context/dual-use-calibration-note.txt",

@@ -40,7 +40,7 @@ number; where they do not, that is said.
 | Nov 30 | Anthropic publishes four lattice papers, including quantum quasi-polynomial algorithms for integral and module lattices. |
 | Dec 1 | NSA advisory urging immediate action toward PQC. |
 | Dec 2 | Joint ONCD/NSA/CISA statement; The Record's coverage (updated Dec 3). |
-| Dec 3 | The researcher's public commentary and the first comparison note in this folder. |
+| Dec 3 | The researcher's [public commentary](https://rickmark.me/blog/nsa-riemann-hypothesis-bitcoin-ecc/) and the first comparison note in this folder. |
 
 The archive predates every external event by at least eight days. Nothing in the transcripts
 anticipates them, and no reviewed source refers to this archive. Any correlation is analytical, not
@@ -276,6 +276,13 @@ this one; retrieval failures are noted.
 - [Hamadeh, certicom-generators](https://khalidhamadeh.com/writing/certicom-generators) and [Zweng's gist](https://gist.github.com/johnzweng/863f412689ee383cc41ac7c709ca662c): prior art on the shared generator value.
 - [Anthropic, ECDSA curve origins](https://www.anthropic.com/research/ecdsa-curve-origins): the lrand48 reconstruction of the NIST seeds and the skipped candidates; precedent for reconstructing an undisclosed procedure.
 - [Shor](https://arxiv.org/abs/quant-ph/9508027): polynomial-time quantum factoring and discrete logarithms.
+
+Published versions of this research, on the researcher's site:
+
+- [Bitcoin, secp256k1 and ECC: curve research and publications](https://rickmark.me/research/ecc-curve-research/), the reading guide to the whole archive.
+- [An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves](https://rickmark.me/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/), 2026-11-11.
+- [Confirming vs. Providing: Where Dual-Use Lines Belong](https://rickmark.me/blog/confirming-vs-providing-exploitability/), 2026-11-27.
+- [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](https://rickmark.me/blog/nsa-riemann-hypothesis-bitcoin-ecc/), 2026-12-03, the commentary this note extends.
 
 Internal sources: `artifacts/Three Residues of One Undisclosed Procedure in the SEC 2 Koblitz
 Curves.md` (Rules A, B, C and the odds), `artifacts/Addendum Computational Checks on the SEC 2
