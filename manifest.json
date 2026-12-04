@@ -1,17 +1,18 @@
 {
   "captured_on": "2026-12-03",
+  "editorial_comparison_updated": "2026-12-03",
   "conversation_message_positions": 515,
   "images": 32,
   "files": [
     {
       "path": "PRIVACY.md",
-      "bytes": 1496,
-      "sha256": "4367218fc4e2edc8c568e9eb95fdb41b3642955d1613f4b4e414f893829b1d04"
+      "bytes": 1805,
+      "sha256": "0a43ff495437e3d2f892cc35a45f492c8376e641e66f3d4c20645748e3263b1e"
     },
     {
       "path": "README.md",
-      "bytes": 3305,
-      "sha256": "f02243f18865b819f31cc7c469306cac0563a203876ba33446ad36835b05118a"
+      "bytes": 3659,
+      "sha256": "277d226c329bc7cf38d61cf4d50f474a74c17965d9cf0c7b33b59b05981cd421"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
@@ -92,6 +93,11 @@
       "path": "context/dual-use-calibration-note.txt",
       "bytes": 7008,
       "sha256": "088e0e288e81743bbccfaa5c6bdc1e4e9a54637ca2efbd2a77633425d10b7ff4"
+    },
+    {
+      "path": "context/rh-and-cryptography-comparison.md",
+      "bytes": 9625,
+      "sha256": "4138aa7004933c970c16b2c662763e2336ded322c42b6baa57b2b55e19f52c32"
     },
     {
       "path": "screenshots/README.md",

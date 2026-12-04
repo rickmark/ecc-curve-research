@@ -4,6 +4,10 @@ A redacted record of Claude conversations about ECC, secp256k1 and the SEC 2 pri
 
 **Authorship matters:** the researcher describes the assurance document as a Claude product that they pushed back on repeatedly. The conversation directly records Claude creating the handoff document, assembling the assurance-style investigation PDF, and making claims that the researcher challenged. These documents must not be presented as the researcher's unqualified endorsement. See [authorship and corrections](context/authorship-and-corrections.md) for specific message references and the distinction between early Claude output and later revised papers.
 
+## External comparison added December 3
+
+[Read the sourced comparison of the Alpöge–Claude RH work, NSA warning, and The Record report](context/rh-and-cryptography-comparison.md). It examines implications for the archive’s assurance claims, mathematical analogies, and the evidence still needed for an ECC attack. Historical records are unchanged.
+
 ## Contents
 
 - `transcripts/`: readable text and structured JSON for the main ECC conversation (392 message positions), hex/IEEE-float follow-up (29), Blackbird refusal conversation (89), and Koblitz publication thread (5).

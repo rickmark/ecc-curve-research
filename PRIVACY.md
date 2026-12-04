@@ -9,3 +9,5 @@ Screenshots are of the exported artifacts, with browser chrome removed to exclud
 This is PII reduction, not a claim of anonymity: the public repository's owner is visible, and specialized research context can itself identify participants. The archive preserves the substantive research and dispute as requested. No unredacted source history is included in the repository.
 
 Text and metadata were scanned for personal identifiers and common credential patterns. Images were reviewed visually. Omitted/collapsed source material is described in README.md; redaction markers denote editorial changes, not original words.
+
+GitHub commit metadata is separate from archive content: the connected GitHub tool assigns the account’s configured author/committer identity, including its email address. Those repository metadata fields have not been anonymized. The redaction and hash checks described above apply to the packaged files.
