@@ -753,6 +753,16 @@
       "path": "transcripts/koblitz-publication.txt",
       "bytes": 2567,
       "sha256": "fb120f10a898727e0eca92fae158550a5125cb683d024a332f0433e479d00f4d"
+    },
+    {
+      "path": "tools/README.md",
+      "bytes": 2155,
+      "sha256": "65ff497b8309c2ad209bf118d89baa4ef812e5b0ac6899675b7fff0aca789702"
+    },
+    {
+      "path": "tools/scan_small_G.py",
+      "bytes": 2853,
+      "sha256": "eb3778995a21a122a816a439806e10a996d8fd7a257e97a4a88bc738e011cc70"
     }
   ],
   "chat_exports_added": "2026-12-04"
