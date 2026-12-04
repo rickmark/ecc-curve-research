@@ -33,11 +33,21 @@ statement, not a demonstrated break.
 
 ## Why this is not, by itself, about the curves in this archive
 
-**P-256 is not secp256k1.** P-256 (secp256r1) is a verifiably random NIST curve generated from a
-published seed, with a ≠ 0. The curves this archive examines — secp160k1, secp192k1, secp224k1 and
-secp256k1 — are prime-field Koblitz curves with a ≡ 0 and the undocumented generation procedure the
-papers reconstruct. secp256k1 is the one Bitcoin uses. Schneier's source named P-256, not secp256k1,
-and no agency has named either.
+**P-256 is not secp256k1.** They are different curves protecting different things. P-256
+(secp256r1 or prime256v1), from the verifiably random "r1"/"v1" NIST family, is generated from a
+published seed with a ≠ 0; it is the workhorse of TLS and most web public-key infrastructure, and of
+passkeys/FIDO2 (ES256) and platform keystores such as Apple's Secure Enclave. The curves this archive
+examines — secp160k1, secp192k1, secp224k1 and secp256k1 — are prime-field Koblitz curves from the
+"k1" family, with a ≡ 0 and the undocumented generation procedure the papers reconstruct; secp256k1
+secures Bitcoin, Ethereum and many other blockchains. The NSA advisory keeps only P-384 and P-521 for
+ECDH/ECDSA, so both 256-bit curves fall outside the approved set. Schneier's source named P-256, not
+secp256k1, and no agency has named either.
+
+**A name-slip reading, stated without overstating it.** Because secp256k1 is so widely deployed and
+the k1/r1 names are easily confused, a secondhand "P-256" could in principle be a loose reference to a
+256-bit curve generally, or a slip for secp256k1. The sourced text says P-256 and nothing in it
+requires that reading; it is speculation, recorded only because the distinction decides whether these
+curves are in scope at all.
 
 So the claim bears on this archive by family, not by identity:
 
@@ -57,6 +67,33 @@ family this archive studies is inside the set the guidance tells operators to mi
 inventory consequence, consistent with the archive's own point that the four Koblitz curves are one
 family produced by one procedure. It is not a published statement that the Koblitz curves are broken,
 and it names no mechanism.
+
+## "Verifiably random" verifies less than it sounds
+
+P-256's "r1" family is the one with a published generation story, so it is worth stating what that
+story does and does not guarantee. Two gaps turn it into an audit trail rather than a guarantee that
+the curve was not chosen.
+
+- **The seed pins `b`, not the seed's provenance.** The procedure requires `r · b² ≡ a³ (mod p)`
+  with `r` from `SHA-1(SEED)`, so `b` is checkable against the seed. But a designer who knew a weak
+  curve class could grind seeds — one 160-bit SEED after another, each a fresh SHA-1 output and a
+  fresh `b` — until the derived curve landed in that class, then publish the winning seed as a
+  nothing-up-my-sleeve constant. An unexplained 160-bit seed with no stated derivation is exactly
+  what such a search produces. This is the standard NIST-curve rigidity critique (Bernstein and
+  Lange, SafeCurves, https://safecurves.cr.yp.to/rigid.html).
+- **The seed pins only `b`; the generator is free.** The base point `G` sits outside the procedure,
+  chosen at will with no published derivation. Even taking the seed at face value, the verifiable
+  story covers the curve coefficient and stops there — the generator, the object this archive
+  reconstructs for the k1 curves, is undocumented on the r1 curves too. In a prime-order group the
+  choice of `G` is not itself a discrete-log trapdoor (see the main transcript's message 124), so
+  this is a provenance gap, not a demonstrated break.
+
+The upshot: an output of a hash whose input is unjustified, plus a generator chosen freely, leaves
+"verifiably random" demonstrating only that `b` follows from a seed — not that the seed or the
+generator was honest. It is the same "what chose these exact values" question this archive raises for
+the k1 curves, arriving on the family that was supposed to already have an answer. secp256k1 ships no
+seed at all: SEC 2 gives it no verifiable-randomness derivation, so its generator provenance is
+reconstructable only after the fact, which is the work in these papers.
 
 ## What would move this from inference to evidence
 
