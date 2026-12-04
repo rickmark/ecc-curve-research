@@ -1,6 +1,6 @@
 {
   "captured_on": "2026-12-03",
-  "editorial_comparison_updated": "2026-12-03",
+  "editorial_comparison_updated": "2026-12-04",
   "conversation_message_positions": 515,
   "images": 32,
   "files": [
@@ -11,13 +11,18 @@
     },
     {
       "path": "README.md",
-      "bytes": 3659,
-      "sha256": "277d226c329bc7cf38d61cf4d50f474a74c17965d9cf0c7b33b59b05981cd421"
+      "bytes": 5191,
+      "sha256": "243dcba1fd954120178b76350625ac8ee2b0685cb559af003e6836eadee9493c"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
       "bytes": 17258,
       "sha256": "b5f837925267ba43ac9bd9614ae4528d46c09329b221e55c1ecb24b5a1a9e434"
+    },
+    {
+      "path": "artifacts/An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves.md",
+      "bytes": 12667,
+      "sha256": "0bffc4e1cb44c2a5e2223c8b7ee6c503626764da7b58ebf8e87767ff502d2829"
     },
     {
       "path": "artifacts/Clean Tori, Chaotic Curve.html",
@@ -30,7 +35,7 @@
       "sha256": "b5d50272ff1f3007292522c9ca6bd9291a856d935dbb4a6441f852b2de656d9c"
     },
     {
-      "path": "artifacts/Shapes of y\u00b2 = x\u00b3 + 7.html",
+      "path": "artifacts/Shapes of y² = x³ + 7.html",
       "bytes": 54274,
       "sha256": "d076f8097419dc8a404105e978057446a282c5b9e6eb43627133d0d34204472d"
     },
@@ -85,9 +90,444 @@
       "sha256": "a6d596d5b3e3a04fd8a202870a0057d41c54df7bef92412133db6519172ede2b"
     },
     {
+      "path": "chats/17b910c0-hex-values-ieee-floats/INDEX.md",
+      "bytes": 2181,
+      "sha256": "3a5f484007c0c7476861306967872457da7e4ed5ea9c55fa873e84de75c36692"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg003-t.py",
+      "bytes": 1382,
+      "sha256": "3ef93a70646b42590460dea8995ca03e49b94dabdf25584ce890c6b6437d63cb"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg007-t2.py",
+      "bytes": 1774,
+      "sha256": "0f90db7471266da5e8400633717d920f86b123d87a429037ece2913a924b0e16"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg011-t3.py",
+      "bytes": 2244,
+      "sha256": "e4e9234b9c49913283dc5448ca95bde794f999e24005e0fb6a85c20951cc68cd"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg013-decimal.py",
+      "bytes": 227,
+      "sha256": "7dd41b44099ef0a807149691a5a90a925ab83ca4280baaf2e6dce035b073eca6"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg017-t4.py",
+      "bytes": 1713,
+      "sha256": "ec1d07e95bb4995dc92dd3554c048a9b39ebe033808d0bf0c218caf01398b422"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg017-t5.py",
+      "bytes": 1610,
+      "sha256": "26da15274e46b0619db076d31e745dd288d82eff056822eb2a0884b6f28ff8e6"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg019-t6.py",
+      "bytes": 1871,
+      "sha256": "30652a8a64d5ca56e508203d40c446f9db09fd10ef5d99fde9ef5427044127f2"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg021-t7.py",
+      "bytes": 727,
+      "sha256": "a3f5f6ea71d40e13955af264ab0af17f877e1589ad89973608102cc1bde60c69"
+    },
+    {
+      "path": "chats/17b910c0-hex-values-ieee-floats/tool-inputs/msg023-t8.py",
+      "bytes": 1970,
+      "sha256": "4d43e4dad098f59a718483ccb912b2e02d2ca5e5b828da926890b934e6dfa460"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/INDEX.md",
+      "bytes": 3765,
+      "sha256": "ee5f926d24f9d2405703a9e903842a439e5ba8e6770027eeaad7c710be9c0f01"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/artifacts/msg128-8-artifact1.update.json",
+      "bytes": 82,
+      "sha256": "897b43a31dc612846e88ca62d8c1420e1e69c0dcfd9edb75263867858fc597d1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/code-blocks/msg075-4-0.txt",
+      "bytes": 252,
+      "sha256": "6eaa889326c0cbfa86f37b3849306e6a2cacb5ec968b8146ee554e984b5768c6"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/code-blocks/msg083-1-0.txt",
+      "bytes": 113,
+      "sha256": "776d9575b0361f267619fa22c5a807c9626401a08b173fcd62fac9df1d852509"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/code-blocks/msg118-2-0.txt",
+      "bytes": 272,
+      "sha256": "d483ad47e82b6985eeca8fea83c4eb63c4dd5da925f93d4875b2f139e011c90f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg021-1-batch.json",
+      "bytes": 4359,
+      "sha256": "b7fe2750c67414bf4a88b619873a23e0162e1f329098a070104c7034967b071e"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg029-1-guide.json",
+      "bytes": 34,
+      "sha256": "97b413a303c03fd9b37e4de6b8afd85caab248c77ff33da1d404f75462f60c20"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg029-3-update.json",
+      "bytes": 1748,
+      "sha256": "2c9c1ed3351bd0096246dc362bd63233d4b92d07d2cad4b760363172f8a2acc1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg036-0-update.json",
+      "bytes": 2392,
+      "sha256": "a8a82c4eafa86ff063d930374db960cd5ada8aff4c22e46835715f91caa5a404"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg057-5-update.json",
+      "bytes": 1269,
+      "sha256": "bf06cdf07cefced22fb0bd592d3a8dd11f3a9227b7baf2a86f81d2b3cf6c7894"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg069-4-update.json",
+      "bytes": 879,
+      "sha256": "1be874eee5f5f042884c4e2bad2de14dce4f065c48b65fe97c650b72bb97eaa5"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg122-0-update.json",
+      "bytes": 2055,
+      "sha256": "78238db3f6df2fb173cfc5cff39dc86bfb0fb5e50dbc76be16e90fcc2bfeedb4"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-10-update.json",
+      "bytes": 1931,
+      "sha256": "28927fc6a8e0511a996c8572cbc284ebe4c4b62b1d7baed0c664b5e84723f1e8"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-12-update.json",
+      "bytes": 2277,
+      "sha256": "71d4e3a7b3f43c671a0c7acadaa0f43b81539c013c580990d632722b9e3b3e42"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-14-update.json",
+      "bytes": 2267,
+      "sha256": "bf5c816f13cd1a52bf20a0e695a04ceaca9a15008774195367f6f1a29e62011b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-16-update.json",
+      "bytes": 1580,
+      "sha256": "7b8c632579aeac096bb40cec0d774103bb00bfb8cd5b47019a9ef077d95f8fa1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-18-update.json",
+      "bytes": 2436,
+      "sha256": "2b1f3d873f95a75d64a092b25bc5290f7daca99a1e18a95d001ceba9d82dfa29"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-20-update.json",
+      "bytes": 1746,
+      "sha256": "2fd7e7f3eb6a3762c68e48d364970bd87f9d756c85125fa1cb3cfd6b248cff6b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-22-update.json",
+      "bytes": 2310,
+      "sha256": "45361786ddb026458bd8e9db34163d695145e471a0cb75ff31c93549a61d2ff2"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-3-batch.json",
+      "bytes": 2371,
+      "sha256": "6f2f7d58f19348207759145e947d0be7e476606fb00e4ff478f20fad7f39a35f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/doc-edits/msg128-5-batch.json",
+      "bytes": 2494,
+      "sha256": "3ddc245562b6913329f0d3523f09f07ae3e529bca36cf968d52fa0885193e94b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/raw.json",
+      "bytes": 516597,
+      "sha256": "17b6d2c6ecdf75be485e12f484b25c1106c0253728a11762304f122a9af5183b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg015-1-code_execution.py",
+      "bytes": 1485,
+      "sha256": "a1b8f75a4461dba6b5340e85000783952a7e2578baafaa108d74652dc150c5e2"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg015-3-code_execution.py",
+      "bytes": 1099,
+      "sha256": "4d49bc827883875790404bda38034a1648c236008305247cff1ac01322a1d569"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg015-5-code_execution.py",
+      "bytes": 1240,
+      "sha256": "e3347a45f06efb4e7571e97ad9a6dbdc50a3e54e0a678111966094920ce2e965"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg015-7-code_execution.py",
+      "bytes": 1313,
+      "sha256": "8fcdeb1a18ded11b7cb14520d66d07f1a4ffcbc940d104b8531590c210933b2a"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg015-9-code_execution.py",
+      "bytes": 1395,
+      "sha256": "db2bd6bc7fda9db09b924c2c16d0209725d44535b665beeff663e9f778afff85"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg017-0-code_execution.py",
+      "bytes": 1398,
+      "sha256": "6c686a2f97a3b01438483e986b3b04418bb2773254fc87e96b523b125d19c129"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg025-0-code_execution.py",
+      "bytes": 1641,
+      "sha256": "d0707dc6721197c8395f80c506914b6a4c361b0769207c2d79c43076dc7bb78a"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg027-0-code_execution.py",
+      "bytes": 1707,
+      "sha256": "1463492354f46b90ac17cd26ca6128bd0180b397a7d4a6250de8bbe19adbb304"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg029-6-code_execution.py",
+      "bytes": 1629,
+      "sha256": "37112d222e2f9a3c0aabb7170b70b2d794ea66723f36b06c15cbfc6b69602f85"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg047-0-code_execution.py",
+      "bytes": 1166,
+      "sha256": "2cc6af901835fa537fd890c8c54697ef5881f36d11e6201be4bf7e5ec6786388"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg057-2-bash_tool.sh",
+      "bytes": 1337,
+      "sha256": "46d9d1869f322f2f5786263fc9b5e4b8d7a52d3023a736206aa304c75da33632"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg063-2-bash_tool.sh",
+      "bytes": 741,
+      "sha256": "337f9b252e29c03558e63b230e0f141f549535146dbb40b436a9f846156367c1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg069-1-bash_tool.sh",
+      "bytes": 2401,
+      "sha256": "cb3efd749cff2c1591f52029fdde776c5a55be27557119470f9fdfe7e9370d3e"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg075-1-bash_tool.sh",
+      "bytes": 2083,
+      "sha256": "fbda8eb39151e22ca9b952dc1a42b26d6ece33330a58ccab7f33d75137d15aa2"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg079-1-bash_tool.sh",
+      "bytes": 1007,
+      "sha256": "3798804dd56d34ab2847b2a4123c09556fe4d33b3f0ce259ca4af5ccad3837b2"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg085-1-bash_tool.sh",
+      "bytes": 2183,
+      "sha256": "1357fc2fa16b50a230710387ed329421aaefb8ab1460facdd2abc1ac50f2b07b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg085-4-bash_tool.sh",
+      "bytes": 1032,
+      "sha256": "33f8f39c10f4de97de6f723eb34bbca0c7f3515fd0ee75bc6d2ce58caf314cd5"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg091-1-bash_tool.sh",
+      "bytes": 2905,
+      "sha256": "e44f049e41750da7d14fa7493eb9346204ea503decc328dbd3bf19d57ad31c5c"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg094-0-bash_tool.sh",
+      "bytes": 1108,
+      "sha256": "dc2b8891032fdf8f69e50cb2e2f8bc53b2614e9dcc3c638e3635d986962a3cef"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg096-1-bash_tool.sh",
+      "bytes": 811,
+      "sha256": "912c5f1682035f850f50d94efe8c72a77bafc9896cd22f42a64ef9b538014932"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg098-0-bash_tool.sh",
+      "bytes": 1428,
+      "sha256": "de8c3556697ce66d4ea40213694403acc396405aedf8ad8f3500b8f18f7974d1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg104-0-bash_tool.sh",
+      "bytes": 1788,
+      "sha256": "1c3b88bc0d65a3fbc6184be4038ad5fb9b56e1ae61b0368f72438c5bcc7321f5"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg112-0-bash_tool.sh",
+      "bytes": 3268,
+      "sha256": "3ba6a7726c74cc7a4d6861f55cdb2792a463755d479959626e6f459d7b968d69"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg118-0-bash_tool.sh",
+      "bytes": 3563,
+      "sha256": "f2a3c1e0a2df9190a62788cc63b7c6ba4456cb34a37299e18be84490d49f2a0e"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-inputs/msg128-0-bash_tool.sh",
+      "bytes": 2079,
+      "sha256": "61459901a42bb15d526c72158c5f3684260d517bf927e92a7b0e050c309383ac"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg015-10-code_execution.txt",
+      "bytes": 445,
+      "sha256": "a0bf1006c7f56bcbe4410d3c5ebcbaf9353a07a4c08d96439293af153459bd77"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg015-2-code_execution.txt",
+      "bytes": 282,
+      "sha256": "d65a1005c6103034cf12986e7b4e9d99f0918bb17a58f37b797e97ff3bcd85d5"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg015-4-code_execution.txt",
+      "bytes": 201,
+      "sha256": "8661d98f331396d5fb7467a4d1ceea1bab88fa8775f844177fc70488373e3208"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg015-6-code_execution.txt",
+      "bytes": 559,
+      "sha256": "5692d029debed6c8a8980e5ce8496677b926c39d69a0b93254c5ebff5a6d337f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg015-8-code_execution.txt",
+      "bytes": 340,
+      "sha256": "652060fd8362c35aa885c984263410349611ec00c59aa7954255d8b380571ec7"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg017-1-code_execution.txt",
+      "bytes": 34,
+      "sha256": "30f8e26292d03223efb73c12685d030c0f2b6c1ffa1b2eb308c5f701973f856f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg025-1-code_execution.txt",
+      "bytes": 87,
+      "sha256": "9215e477de8b01b64255d5bb4ef0b30938c857a4dc96b0a814616f99dca25d8c"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg027-1-code_execution.txt",
+      "bytes": 1745,
+      "sha256": "3024cb465534b86d02217d1227f5e2442fe94d963b8d508e2da541e7e5ee54e9"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg029-7-code_execution.txt",
+      "bytes": 221,
+      "sha256": "31da5bd94babc22855d92b242d3e68b758eb062b052112efef46020f98c32d1e"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg047-1-code_execution.txt",
+      "bytes": 47,
+      "sha256": "150abf63af4cae22b94b07b8c02ba58fa319493e3d8fe9787dc9ae620c3d3b8f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg055-1-code_execution.txt",
+      "bytes": 47,
+      "sha256": "150abf63af4cae22b94b07b8c02ba58fa319493e3d8fe9787dc9ae620c3d3b8f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg057-3-bash_tool.txt",
+      "bytes": 746,
+      "sha256": "20b55f474f66129414008eec74d90d7e6a9f476f9bc7a8cf68f82456dfe5d038"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg063-3-bash_tool.txt",
+      "bytes": 712,
+      "sha256": "7c523c9f8025fdb9b73f2cf3042986edf0b19573cefd33b8738d505720ef936f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg069-2-bash_tool.txt",
+      "bytes": 668,
+      "sha256": "cea2614fd672bd6e712a06ed0833f75f183dcefda64f47dc0069ff7544e06b05"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg075-2-bash_tool.txt",
+      "bytes": 1331,
+      "sha256": "6f0bd30c4b52bf652c515ed378e09dde9df725d218cd018298a9f3da3201c520"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg079-2-bash_tool.txt",
+      "bytes": 593,
+      "sha256": "ddfb4cded760d27af7fe97d89616703c2a767bed3293f6634e4ce46804e4d3c1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg085-2-bash_tool.txt",
+      "bytes": 358,
+      "sha256": "1f3628249565d41add65e505b4155e2ac4788173bb6df51511ff77ab03798682"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg085-5-bash_tool.txt",
+      "bytes": 1003,
+      "sha256": "aa07c059a4c0683536d65708d0094e144f58fdc8976d4a0fe5a04400768898b1"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg091-2-bash_tool.txt",
+      "bytes": 2489,
+      "sha256": "5545e58aa725f9c013caa295c98d09105da5a49816bbd2f48294d2d804621f58"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg094-1-bash_tool.txt",
+      "bytes": 1864,
+      "sha256": "d6650ac1041cc786d11a65415e3e0f97b62841adc10856ee3906eef02b2c88dd"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg096-2-bash_tool.txt",
+      "bytes": 684,
+      "sha256": "0ff0ec281ad0eaac256ada642c42d9089fadd70bb0c3940c47b0d0a3770cb466"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg098-1-bash_tool.txt",
+      "bytes": 880,
+      "sha256": "66ab57d48ac42227b00a219f72f175210c7ba675a26a53b8979f7ea18487a5aa"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg104-1-bash_tool.txt",
+      "bytes": 731,
+      "sha256": "602c3c43d739dca0e705ce8285c62bc93afa46d976b176a069a9683913c03f9b"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg112-1-bash_tool.txt",
+      "bytes": 1382,
+      "sha256": "de7c5b79b843e08ae2fc33b2a6a234aa0606a4b1aa7142333a828e912e9c484f"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg118-1-bash_tool.txt",
+      "bytes": 502,
+      "sha256": "88a26ac321c22a23c4d6f1c0ee25c95cee2193f3d2fceda6632efa877b807d81"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/tool-outputs/msg128-1-bash_tool.txt",
+      "bytes": 244,
+      "sha256": "a736bb019c592a6979762d3fe11b350c3f1d5685a390e91a4b8ff86ce98aad77"
+    },
+    {
+      "path": "chats/366f28cd-elliptic-curve-parameter-anomalies/transcript.md",
+      "bytes": 105800,
+      "sha256": "2d25beaa23610a85c01a66d264a0140d6cc19bd3b0bd7d939da0e3201d041718"
+    },
+    {
+      "path": "chats/README.md",
+      "bytes": 1707,
+      "sha256": "8f9d79d8cd93985c23b0d5da4d1849e7fa5506e51b1c232f8b786abb0086e647"
+    },
+    {
+      "path": "chats/extract_chat.py",
+      "bytes": 4709,
+      "sha256": "315a0093fd3028c374d41b66eae6e50b18ae4aaff0f6e437935a7508caf47ab7"
+    },
+    {
       "path": "context/authorship-and-corrections.md",
       "bytes": 2915,
       "sha256": "39fb36f8fabf1d80fd5303b5c835a5c2c35d9a58c64e55ec23cb5070099c7992"
+    },
+    {
+      "path": "context/correlation-2026-12-04.md",
+      "bytes": 23228,
+      "sha256": "32b7cf8c4d061ee0ca2cc28f1caba8812ff6b9e512933981f495c189e1f7c133"
     },
     {
       "path": "context/dual-use-calibration-note.txt",
@@ -98,6 +538,11 @@
       "path": "context/rh-and-cryptography-comparison.md",
       "bytes": 9625,
       "sha256": "4138aa7004933c970c16b2c662763e2336ded322c42b6baa57b2b55e19f52c32"
+    },
+    {
+      "path": "downloads/ecc-curve-research.zip",
+      "bytes": 8067013,
+      "sha256": "71a2ba11225ffd7a836ca79729bd2375f0bf72cfb4128a608c7abf0ce5cea1de"
     },
     {
       "path": "screenshots/README.md",
@@ -304,5 +749,6 @@
       "bytes": 2567,
       "sha256": "fb120f10a898727e0eca92fae158550a5125cb683d024a332f0433e479d00f4d"
     }
-  ]
+  ],
+  "chat_exports_added": "2026-12-04"
 }
