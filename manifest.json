@@ -531,8 +531,8 @@
     },
     {
       "path": "context/p256-schneier-claim-2026-12-04.md",
-      "bytes": 4013,
-      "sha256": "6452493e1dcf459e28c0db9f97324ffc92159345b20a62df7fbc72cc0c0c87b2"
+      "bytes": 6898,
+      "sha256": "a3de2f91593fca275bd0a2a5a579260bc7292f87f49fe642fa2652942c49b9ad"
     },
     {
       "path": "context/dual-use-calibration-note.txt",
