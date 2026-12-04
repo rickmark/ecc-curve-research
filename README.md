@@ -22,7 +22,9 @@ All research writing is indexed at [rickmark.me/research](https://rickmark.me/re
 
 [Read the correlation note of December 4](context/correlation-2026-12-04.md). It works through the researcher's premise that non-post-quantum public-key cryptography is already broken: the chronology, the four classes a break would have to fall into, which findings here are load-bearing under each, the one concrete link between a proved GRH and this archive's null models and primality claims, and what this archive demonstrably does not contain. No reviewed source establishes a break, so the premise is treated as a stated hypothesis and its consequences are made falsifiable.
 
-Historical records are unchanged by either file.
+[Read the December 4 note on the P-256 claim](context/p256-schneier-claim-2026-12-04.md). It records Bruce Schneier's December 3 report that a reliable but unnamed source told him ECC P-256 was broken, with his qualifier on the cryptographers' sense of "broken," the agency framing, and why a claim about P-256 (a verifiably random curve) is related to but not identical with the Koblitz curves this archive studies. The claim is unconfirmed and no mechanism is published.
+
+Historical records are unchanged by these files.
 
 ## Contents
 

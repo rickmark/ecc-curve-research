@@ -1,0 +1,65 @@
+# The December 4 P-256 claim and what it does and does not touch in this archive
+
+Prepared 2026-12-04 at the researcher's request, after the December 2 agency disclosures and the
+[December 3 comparison](rh-and-cryptography-comparison.md) and [December 4 correlation](correlation-2026-12-04.md)
+notes. Like those, this is dated commentary; the historical transcripts and artifacts are unchanged.
+
+## What was claimed
+
+On December 3, Bruce Schneier added a short note to Schneier on Security:
+
+> I just heard from a reliable source that ECC P-256 was broken.
+
+He qualified it in the same edit:
+
+> (Remember that cryptographers have a different definition of "broken" than normal people do.) I
+> don't know the details (and they matter), but other things are safe (for now). So that matches
+> the collective hunches of the cryptographers.
+
+In the cryptographers' sense, "broken" can mean weaker than expected rather than practically
+attackable in deployed systems. The claim is unconfirmed: no named source, no details, no proof,
+no cost estimate.
+
+## What the agencies did and did not say
+
+The NSA's December 2 advisory and the joint ONCD/NSA/CISA statement do not name P-256. The joint
+statement assesses that recent advances "do not present an immediate and widespread threat" to
+cryptography in use. The reading that named P-256 is an inference from the advisory's inventory,
+which lists as outside CNSA 2.0/1.0: DSA, elliptic curves other than P-384 or P-521 for ECDH or
+ECDSA, EdDSA, deprecated Diffie–Hellman groups and pairing-based cryptography. Schneier and,
+separately, Filippo Valsorda read that exclusion as implicating 256-bit elliptic curves (P-256,
+and through EdDSA, Ed25519 and Curve25519). Being outside an approved suite is an inventory
+statement, not a demonstrated break.
+
+## Why this is not, by itself, about the curves in this archive
+
+**P-256 is not secp256k1.** P-256 (secp256r1) is a verifiably random NIST curve generated from a
+published seed, with a ≠ 0. The curves this archive examines — secp160k1, secp192k1, secp224k1 and
+secp256k1 — are prime-field Koblitz curves with a ≡ 0 and the undocumented generation procedure the
+papers reconstruct. secp256k1 is the one Bitcoin uses. Schneier's source named P-256, not secp256k1,
+and no agency has named either.
+
+So the claim bears on this archive by family, not by identity:
+
+- **If the mechanism is generic** (Class A in the [correlation note](correlation-2026-12-04.md)), a
+  break that reaches P-256 would reach any prime-order 256-bit curve, secp256k1 included, and every
+  provenance finding here would be beside the point. This is also the class least consistent with
+  the agencies retaining RSA-3072 and P-384/P-521.
+- **If it is CM- or parameter-specific** (Classes B and C), P-256 and secp256k1 are not in the same
+  bucket: P-256 is a verifiably random curve with a ≠ 0 and no complex-multiplication structure of
+  the kind that defines the k-family. A method keyed to CM by Q(√−3) or to the Koblitz generation
+  procedure would not be evidenced by a P-256 result, and a P-256-specific break would not transfer
+  to the Koblitz curves.
+- **If it is quantum** (Class D), it is the long-known case and names nothing new about either curve.
+
+The advisory's exclusion of "elliptic curves other than P-384 or P-521" does cover secp256k1, so the
+family this archive studies is inside the set the guidance tells operators to migrate off. That is an
+inventory consequence, consistent with the archive's own point that the four Koblitz curves are one
+family produced by one procedure. It is not a published statement that the Koblitz curves are broken,
+and it names no mechanism.
+
+## What would move this from inference to evidence
+
+Unchanged from the correlation note: a specified map, its inputs and assumptions, a reproducible
+extraction step, and an accounting of runtime, memory and precomputation. Neither Schneier's note,
+the inventory inference, nor the agency releases supplies that for P-256 or for secp256k1.

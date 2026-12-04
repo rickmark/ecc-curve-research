@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6866,
-      "sha256": "bc19e6ffd0e4e8b23325af7b0b1996f6b078ccba72b8508c5152bcfbbb701df9"
+      "bytes": 7340,
+      "sha256": "93874a400b414c14ccc1560323f7e60864daeacb8ab22ecbf543ab9cc0824289"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
@@ -528,6 +528,11 @@
       "path": "context/correlation-2026-12-04.md",
       "bytes": 24017,
       "sha256": "db0f28342224861693568737b777ccbd23307e1441b4089ad5aa35c062e74a86"
+    },
+    {
+      "path": "context/p256-schneier-claim-2026-12-04.md",
+      "bytes": 4013,
+      "sha256": "6452493e1dcf459e28c0db9f97324ffc92159345b20a62df7fbc72cc0c0c87b2"
     },
     {
       "path": "context/dual-use-calibration-note.txt",
