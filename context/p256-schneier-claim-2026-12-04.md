@@ -33,11 +33,21 @@ statement, not a demonstrated break.
 
 ## Why this is not, by itself, about the curves in this archive
 
-**P-256 is not secp256k1.** P-256 (secp256r1) is a verifiably random NIST curve generated from a
-published seed, with a ≠ 0. The curves this archive examines — secp160k1, secp192k1, secp224k1 and
-secp256k1 — are prime-field Koblitz curves with a ≡ 0 and the undocumented generation procedure the
-papers reconstruct. secp256k1 is the one Bitcoin uses. Schneier's source named P-256, not secp256k1,
-and no agency has named either.
+**P-256 is not secp256k1.** They are different curves protecting different things. P-256
+(secp256r1 or prime256v1), from the verifiably random "r1"/"v1" NIST family, is generated from a
+published seed with a ≠ 0; it is the workhorse of TLS and most web public-key infrastructure, and of
+passkeys/FIDO2 (ES256) and platform keystores such as Apple's Secure Enclave. The curves this archive
+examines — secp160k1, secp192k1, secp224k1 and secp256k1 — are prime-field Koblitz curves from the
+"k1" family, with a ≡ 0 and the undocumented generation procedure the papers reconstruct; secp256k1
+secures Bitcoin, Ethereum and many other blockchains. The NSA advisory keeps only P-384 and P-521 for
+ECDH/ECDSA, so both 256-bit curves fall outside the approved set. Schneier's source named P-256, not
+secp256k1, and no agency has named either.
+
+**A name-slip reading, stated without overstating it.** Because secp256k1 is so widely deployed and
+the k1/r1 names are easily confused, a secondhand "P-256" could in principle be a loose reference to a
+256-bit curve generally, or a slip for secp256k1. The sourced text says P-256 and nothing in it
+requires that reading; it is speculation, recorded only because the distinction decides whether these
+curves are in scope at all.
 
 So the claim bears on this archive by family, not by identity:
 
