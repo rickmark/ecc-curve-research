@@ -114,6 +114,13 @@
 
   <div class="panel">
     <div class="note" id="plothead" style="margin-bottom:8px">log₁₀ |p(x)| across x — the climb from p(0)=1 up to p(1)=N:</div>
+    <div class="ctl" style="margin-top:0;margin-bottom:8px">
+      <span class="xbtns">
+        <button class="xbtn axbtn active" data-ax="lin">linear x</button>
+        <button class="xbtn axbtn" data-ax="log">log x</button>
+      </span>
+      <span class="note" id="axnote"></span>
+    </div>
     <canvas id="plot" width="920" height="300"></canvas>
   </div>
 
@@ -153,8 +160,11 @@ const DATA = {
 const ORDER = ["B","secp160k1","secp192k1","secp224k1","secp256k1"];
 const COLORS = {B:"#7cc4ff", secp160k1:"#8fe388", secp192k1:"#ffd479", secp224k1:"#ff8f8f", secp256k1:"#c58cff"};
 const DASH = {secp256k1:[5,4]}; // 256k1 identical to 224k1 — dash so both read
+// convergence points found by the pairwise crossing search (see thread / addendum):
+const CROSS = [{keys:["secp160k1","secp224k1","secp256k1"], x:1.1552485e-6, label:"160k1 × 224k1/256k1"}];
 let current = "B";
-const XMIN=-0.1, XMAX=1.3;
+let xscale = "lin";              // "lin" | "log"
+const XMIN=-0.1, XMAX=1.3, XLOG_LO=1e-9;
 
 function grp(s){ return s.replace(/\B(?=(\d{3})+(?!\d))/g,","); }
 function shortDec(s){ return s.length>22 ? s.slice(0,8)+"…"+s.slice(-6)+" ("+s.length+" digits)" : grp(s); }
@@ -288,17 +298,25 @@ function plot(x){
   const dim=css.getPropertyValue("--dim").trim()||"#9aa3b2";
   const accent=css.getPropertyValue("--accent").trim()||"#7cc4ff";
   const accent2=css.getPropertyValue("--accent2").trim()||"#ffd479";
+  const good=css.getPropertyValue("--good").trim()||"#8fe388";
   const keys = isOverlay()? ORDER : [current];
-  const N=280;
-  // compute samples + global ymax
+  const logx = (xscale==="log");
+  const xlo = logx? XLOG_LO : XMIN, xhi = XMAX;
+  const tx = xx => logx? Math.log10(xx) : xx;        // axis transform
+  const txlo = tx(xlo), txhi = tx(xhi);
+  const N=360;
+  // samples + global ymax
   let series={}, ymax=1;
   for(const k of keys){
     const d=DATA[k], arr=[];
-    for(let i=0;i<=N;i++){ const xx=XMIN+(XMAX-XMIN)*i/N; const {log}=logAbsP(d,xx);
-      const y=(log===-Infinity)?0:Math.max(0,log); arr.push([xx,y]); if(y>ymax)ymax=y; }
+    for(let i=0;i<=N;i++){
+      const xx = logx? Math.pow(10, txlo+(txhi-txlo)*i/N) : xlo+(xhi-xlo)*i/N;
+      const {log}=logAbsP(d,xx);
+      const y=(log===-Infinity)?0:Math.max(0,log); arr.push([xx,y]); if(y>ymax)ymax=y;
+    }
     series[k]=arr;
   }
-  const X=xx=>padL+(xx-XMIN)/(XMAX-XMIN)*(W-padL-padR);
+  const X=xx=>padL+(tx(xx)-txlo)/(txhi-txlo)*(W-padL-padR);
   const Y=yy=>H-padB-(yy/ymax)*(H-padT-padB);
   // axes
   ctx.strokeStyle=line; ctx.lineWidth=1; ctx.beginPath();
@@ -311,11 +329,29 @@ function plot(x){
     ctx.fillText("10"+sup(g), padL-6, yy+3);
   }
   ctx.textAlign="center";
-  [[0,"0"],[0.5,"½"],[1,"1"]].forEach(([xx,lab])=>ctx.fillText(lab, X(xx), H-padB+15));
+  const xticks = logx? [[1e-9,"10⁻⁹"],[1e-6,"10⁻⁶"],[1e-3,"10⁻³"],[1,"1"]]
+                     : [[0,"0"],[0.5,"½"],[1,"1"]];
+  xticks.forEach(([xx,lab])=>ctx.fillText(lab, X(xx), H-padB+15));
   // x=1 marker
   ctx.strokeStyle=accent2; ctx.setLineDash([4,3]); ctx.beginPath();
   ctx.moveTo(X(1),padT); ctx.lineTo(X(1),H-padB); ctx.stroke(); ctx.setLineDash([]);
   ctx.fillStyle=accent2; ctx.textAlign="left"; ctx.fillText("x=1 → N", X(1)+5, padT+10);
+  // convergence / crossing markers (overlay only)
+  if(isOverlay()){
+    for(const c of CROSS){
+      if(!c.keys.every(k=>keys.includes(k))) continue;
+      const cx=c.x; if(cx<xlo||cx>xhi) continue;
+      const cy=Y(Math.max(0,logAbsP(DATA[c.keys[0]],cx).log));
+      ctx.strokeStyle=good; ctx.setLineDash([3,3]); ctx.beginPath();
+      ctx.moveTo(X(cx),padT); ctx.lineTo(X(cx),H-padB); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle=good; ctx.beginPath(); ctx.arc(X(cx),cy,4.5,0,7); ctx.stroke(); ctx.fill();
+      ctx.textAlign="left"; ctx.font="10px ui-monospace,monospace";
+      const lab=c.label+"  x≈"+sci(cx);
+      const lx=Math.min(X(cx)+6, W-padR-ctx.measureText(lab).width-2);
+      ctx.fillText(lab, lx, H-padB-6);
+      ctx.font="11px ui-monospace,monospace";
+    }
+  }
   // curves
   for(const k of keys){
     ctx.strokeStyle = isOverlay()? COLORS[k] : accent;
@@ -323,9 +359,11 @@ function plot(x){
     ctx.beginPath();
     series[k].forEach(([xx,yy],i)=>{ const px=X(xx),py=Y(yy); i?ctx.lineTo(px,py):ctx.moveTo(px,py); });
     ctx.stroke(); ctx.setLineDash([]);
-    // current-x dot
-    const {log}=logAbsP(DATA[k],x); const cy=Y(log===-Infinity?0:Math.max(0,log));
-    ctx.fillStyle= isOverlay()? COLORS[k] : ink; ctx.beginPath(); ctx.arc(X(x),cy,3.5,0,7); ctx.fill();
+    // current-x dot (only if in-domain; log axis needs x>0)
+    if(x>=xlo && x<=xhi){
+      const {log}=logAbsP(DATA[k],x); const cy=Y(log===-Infinity?0:Math.max(0,log));
+      ctx.fillStyle= isOverlay()? COLORS[k] : ink; ctx.beginPath(); ctx.arc(X(x),cy,3.5,0,7); ctx.fill();
+    }
   }
   // legend (overlay)
   if(isOverlay()){
@@ -336,6 +374,11 @@ function plot(x){
       ly+=15;
     }
   }
+  // axis note
+  const an=document.getElementById("axnote");
+  if(an) an.textContent = logx
+    ? "log x reveals the near-0 crossing; x=0 (all→1) and the x<0 root-notch are off a log axis."
+    : "crossings sit near x=0 and are invisible here — switch to log x.";
 }
 
 function expanded(){
@@ -357,7 +400,12 @@ function setX(v){
 }
 slider.addEventListener("input",()=>setX(parseFloat(slider.value)));
 xnum.addEventListener("input",()=>setX(parseFloat(xnum.value||"1")));
-document.querySelectorAll(".xbtn").forEach(b=>b.addEventListener("click",()=>setX(parseFloat(b.dataset.x))));
+document.querySelectorAll(".xbtn[data-x]").forEach(b=>b.addEventListener("click",()=>setX(parseFloat(b.dataset.x))));
+document.querySelectorAll(".axbtn").forEach(b=>b.addEventListener("click",()=>{
+  xscale=b.dataset.ax;
+  document.querySelectorAll(".axbtn").forEach(z=>z.classList.toggle("active", z===b));
+  plot(parseFloat(slider.value));
+}));
 window.addEventListener("resize",()=>plot(parseFloat(slider.value)));
 
 render();
