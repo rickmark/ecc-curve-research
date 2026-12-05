@@ -132,6 +132,35 @@ Three caveats keep this a conjecture rather than an accusation:
    nothing-up-my-sleeve derivation at all — a thinner provenance story, not a stronger one, and the
    gap this archive exists to document.
 
+### Exposed on the thin curves, concealed on the thick ones
+
+The Koblitz family makes the conjecture concrete and sharpens it. These curves were built with almost
+no entropy — `a = 0`, a small prime `b ∈ {3, 5, 7}`, no seed — so any structure placed in the
+generator has nowhere to hide. It doesn't: halving the generator of all four SEC prime Koblitz curves
+(secp160k1, secp192k1, secp224k1, secp256k1), the x-coordinate of `G/2` contains the **same 152-bit
+constant** `0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6`, bit-for-bit identical across four different
+fields and group orders (≈ 2⁻¹⁵² by chance). `tools/scan_small_curves.py --show-constant` extracts it
+and verifies the identity: `x(G/2) = A·2¹⁵⁶ + B·2⁴ + C`, with `B` shared and `A` (per-curve high
+framing) and `C` (one low nibble) the adjustments the field width and the curve equation force
+around it.
+
+The r1 curves are the opposite construction: a large, hash-derived `b` from a grindable seed, plus a
+freely chosen generator. That entropy is exactly what would let a chosen generator carry the same
+kind of structure *without* ever surfacing a visible shared constant. Scanning `G/k` across P-192,
+P-224 and P-256 finds no shared value at any small scalar — but that null is uninformative in the way
+that matters: it is what one would observe whether the r1 curves are clean or whether a large random
+`b` is functioning as cover. A thick, random-looking coefficient does not demonstrate the absence of
+a chosen generator; it only removes the thin-curve accident that would otherwise reveal one.
+
+Hence the sharpest form of the point: **a verifiably-random `b` paired with a freely-chosen `G` can
+only conceal, not secure.** Verifiable randomness in the coefficient is an assurance only if the
+generator is pinned as well; with `G` left free, the honest-looking `b` excludes nothing an attacker
+would have attempted, and its one remaining function is to make a chosen generator indistinguishable
+from an honest one. The Koblitz curves are not the worrying case for being *more* suspect — they are
+the case where minimal entropy left the fingerprints visible; the r1 design is the one that could
+conceal the same fingerprints. This remains conjecture, not a demonstrated break (the prime-order
+caveat in point 1 holds); it is a statement about what "verifiably random" can and cannot rule out.
+
 ## What would move this from inference to evidence
 
 Unchanged from the correlation note: a specified map, its inputs and assumptions, a reproducible
