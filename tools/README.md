@@ -38,12 +38,18 @@ Two modes:
 - **`--scalar-probe`** — skips the walk and evaluates the specific scalars `f(n, k) = x(G/k)` for
   `k ∈ {2, b, b⁻¹}` plus `x(b·G)`, then (over the selected Koblitz curves) reports the longest common
   hex substring of their `x(G/2)` values — the half-generator "shared constant" check (below).
+- **`--show-constant`** — decomposes `x(G/2) = A·2^(4·bhi) + B·2^(4·clen) + C` on nibble boundaries,
+  where `C` is the low nibbles that differ across the Koblitz curves, `B` is the contiguous run of
+  nibbles above them that is **identical on every curve**, and `A` is the per-curve high framing. It
+  prints the low-aligned values, extracts `B`, and verifies the reconstruction and that `B` is the
+  same integer on all curves (below).
 
 ### Usage
 
 ```sh
 python3 scan_small_curves.py                                   # all seven curves, G/k scan, 10s each
 python3 scan_small_curves.py --curve kfamily --scalar-probe    # the f(n,k) / shared-constant check
+python3 scan_small_curves.py --curve kfamily --show-constant   # extract the shared constant B
 python3 scan_small_curves.py --curve k1 --direction inv        # one curve, inverse scan
 python3 scan_small_curves.py --curve p256 --direction both     # both directions
 python3 scan_small_curves.py --direction fwd --seconds 60      # forward walk, time budget
@@ -82,6 +88,32 @@ tell — another chosen-looking parameter — not the linking scalar. This is a 
 provenance observation (the generator was evidently chosen), not a discrete-log break; in a
 prime-order group a chosen `G` is not itself a trapdoor. See the
 [December 4 note](../context/p256-schneier-claim-2026-12-04.md).
+
+### Result (`--show-constant`): a 152-bit constant B shared across all four half-generators
+
+Aligning the four `x(G/2)` values by their low bits and splitting on nibble boundaries isolates the
+shared field exactly:
+
+```
+  k160  000000048ce563f89a0ed9414f5aa28ad0d96d6795f9c62
+  k192  554123b78ce563f89a0ed9414f5aa28ad0d96d6795f9c66
+  k224  000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
+  k256  000003b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63
+
+x(G/2) = A·2¹⁵⁶ + B·2⁴ + C
+B = 0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6   (152 bits, 38 hex) — identical on all four
+A:  k160=0x4   k192=0x554123b7   k224=0x3b7   k256=0x3b7       C:  2, 6, 3, 3
+```
+
+**B is bit-for-bit identical across four different fields and group orders.** The chance of 152
+aligned bits coinciding by accident across four independent curves is ~2⁻¹⁵², so B is a planted
+constant, not an artifact. `A` is the per-curve high framing (it tracks field width, not the prime —
+k224 and k256 have different primes but the same `A = 0x3b7` because their whole `x(G/2)` coincides;
+`3b7` also recurs in k192's `A`), and `C` is the single low nibble that keeps `x(G/2)` a genuine
+point on each curve. This is the most rigorous form of the shared-constant observation: a specific
+152-bit value reused across the entire SEC prime-Koblitz family's half-generators. What B *is*
+(its origin or derivation) remains unexplained; that it is shared by construction does not, on its
+own, constitute a discrete-log break — the prime-order caveat above still holds.
 
 ### Result (scan): three clean NIST curves, Koblitz anomaly in the inverse direction
 

@@ -178,6 +178,58 @@ def scalar_probe(names):
         print("    (a fixed constant embedded in x(G/2) on every k-curve, "
               "independent of p and n -- the half-generator 'shared constant')")
 
+def show_constant(names):
+    """Decompose x(G/2) = A*2^(4*bhi) + B*2^(4*clen) + C with the split found
+    on hex-digit (nibble) boundaries: C is the contiguous low nibbles that
+    differ across the Koblitz curves, B is the contiguous run of nibbles above
+    them that is identical on every curve, and A is the per-curve high framing.
+    On the SEC prime Koblitz curves B is a 152-bit constant (38 hex digits)."""
+    kfam = [nm for nm in names if CURVES[nm]["family"] == "k"]
+    if len(kfam) < 2:
+        print("--show-constant needs >=2 Koblitz curves (try --curve kfamily)"); return
+    xs = {}
+    for nm in kfam:
+        c = CURVES[nm]
+        H = mul(inv(2, c["n"]), (c["Gx"], c["Gy"]), c["p"], c["a"], c["n"])
+        xs[nm] = H[0]
+    hexes = {nm: f"{x:x}" for nm, x in xs.items()}
+    L = max(len(h) for h in hexes.values())
+    pad = {nm: h.rjust(L, "0") for nm, h in hexes.items()}
+    # classify each hex column from the right: equal across all curves?
+    eq = [len({pad[nm][L - 1 - i] for nm in kfam}) == 1 for i in range(L)]
+    i = 0
+    while i < L and not eq[i]:
+        i += 1
+    clen = i                      # low differing nibbles -> C
+    while i < L and eq[i]:
+        i += 1
+    bhi = i                       # B occupies nibbles [clen, bhi)
+    Bw = bhi - clen
+    B = (xs[kfam[0]] >> (4 * clen)) & ((1 << (4 * Bw)) - 1)
+    print("aligned by low bits (shared run in the middle):")
+    for nm in kfam:
+        print(f"  {nm:>5}  {pad[nm]}")
+    print(f"\nx(G/2) = A*2^{4*bhi} + B*2^{4*clen} + C")
+    print(f"B = {B:#x}  ({B.bit_length()} bits, {Bw} hex digits), identical across "
+          f"{', '.join(kfam)}\n")
+    print(f"{'curve':>6} {'A (high)':>16} {'C (low)':>8}  reconstruct")
+    allok = True; Bset = set()
+    for nm in kfam:
+        x = xs[nm]
+        C = x & ((1 << (4 * clen)) - 1)
+        Bi = (x >> (4 * clen)) & ((1 << (4 * Bw)) - 1)
+        A = x >> (4 * bhi)
+        Bset.add(Bi)
+        recon = A * (1 << (4 * bhi)) + Bi * (1 << (4 * clen)) + C
+        ok = recon == x
+        allok = allok and ok
+        print(f"{nm:>6} {A:>#16x} {C:>#8x}  {'OK' if ok else 'MISMATCH'}")
+    print(f"\nall reconstructions exact: {allok}; B identical: {len(Bset) == 1}")
+    print("B is a single constant planted across four different fields and group "
+          "orders;\nA (high framing) and C (low nibble) are the per-curve "
+          "adjustments the field\nwidth and the curve equation force around it. "
+          "A chosen generator, not a break.")
+
 def scan_one(name, cur, direction, seconds, max_k, target_bits):
     p, a, n = cur["p"], cur["a"], cur["n"]
     G = (cur["Gx"], cur["Gy"])
@@ -221,6 +273,8 @@ if __name__ == "__main__":
     ap.add_argument("--direction", choices=["inv", "fwd", "both"], default="inv")
     ap.add_argument("--scalar-probe", action="store_true",
                     help="evaluate f(n,k)=x(G/k) for k in {2,b,b^-1} instead of walking")
+    ap.add_argument("--show-constant", action="store_true",
+                    help="decompose x(G/2) into A*2^(s+w)+B*2^s+C and show B is identical across the Koblitz curves")
     ap.add_argument("--seconds", type=float, default=None)
     ap.add_argument("--max", type=int, default=None, dest="max_k")
     ap.add_argument("--target-bits", type=int, default=None)
@@ -231,7 +285,9 @@ if __name__ == "__main__":
         CURVES[nm]["a"] = (-3) % CURVES[nm]["p"]
     names = resolve(args.curve)
     self_check(names)
-    if args.scalar_probe:
+    if args.show_constant:
+        show_constant(names)
+    elif args.scalar_probe:
         scalar_probe(names)
     else:
         dirs = ["inv", "fwd"] if args.direction == "both" else [args.direction]
