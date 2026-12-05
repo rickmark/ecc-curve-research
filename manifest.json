@@ -16,13 +16,13 @@
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
-      "bytes": 20563,
-      "sha256": "84394ef68e2ed9e95e9c25de31f1dd55722c45dc569d57b0652762f9fcd7ec35"
+      "bytes": 20636,
+      "sha256": "6530398cf5264f73aaaae179900946beb9ae3ef829c646e8dbdfa7a0846817af"
     },
     {
       "path": "artifacts/An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves.md",
-      "bytes": 13521,
-      "sha256": "76bf963149cf86f5810816f556edad86a99d66bbff18a3b95461bc31b4e89305"
+      "bytes": 13746,
+      "sha256": "0322daa5520461e5520ed68ee094c88baaa123d9c20d49967049cce325c8b2ec"
     },
     {
       "path": "artifacts/Clean Tori, Chaotic Curve.html",
