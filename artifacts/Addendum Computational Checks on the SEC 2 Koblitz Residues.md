@@ -218,6 +218,8 @@ No known mechanism turns either into a trapdoor. Note that b = 5 is not a Heegne
 
 The regularities fit one curve defined over the integers, y² = x³ + B. Each SEC 2 curve would be its reduction mod p, with the specific b in {3, 5, 7} chosen as the sextic twist that has prime order. Since every prime here is 1 mod 3, each field has six twists of y² = x³ + b, and moving between b = 3, 5 and 7 corresponds to choosing a twist class. The seed point is a fixed integer x-coordinate, used wherever it lies on the selected twist.
 
+This reduction reading has a mathematical footing but not a historical one. The curve primes are distinct and so pairwise coprime, so by the Chinese Remainder Theorem some larger integer has exactly the per-curve residues modulo each of them — one object reduced into each field is always possible, whatever the per-curve values turn out to be. CRT therefore establishes the possibility; it does not establish that the designers actually reduced a single object. Whether a modular reduction was really used is a separate question the published parameters do not settle, so the hypothesis stays a live possibility rather than a demonstrated fact.
+
 This concerns how the parameters were produced. On its own it does not imply a weakness in the discrete-log problem on these curves.
 
 ## Limits
