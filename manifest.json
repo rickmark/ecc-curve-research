@@ -16,13 +16,13 @@
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
-      "bytes": 19914,
-      "sha256": "22a170ab98dc5ab5f2427c41b9ed0279011e96474da215abf0f0ea914759dcdb"
+      "bytes": 20563,
+      "sha256": "84394ef68e2ed9e95e9c25de31f1dd55722c45dc569d57b0652762f9fcd7ec35"
     },
     {
       "path": "artifacts/An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves.md",
-      "bytes": 12667,
-      "sha256": "0bffc4e1cb44c2a5e2223c8b7ee6c503626764da7b58ebf8e87767ff502d2829"
+      "bytes": 13521,
+      "sha256": "76bf963149cf86f5810816f556edad86a99d66bbff18a3b95461bc31b4e89305"
     },
     {
       "path": "artifacts/Clean Tori, Chaotic Curve.html",
@@ -536,8 +536,8 @@
     },
     {
       "path": "context/correlation-2026-12-04.md",
-      "bytes": 24017,
-      "sha256": "db0f28342224861693568737b777ccbd23307e1441b4089ad5aa35c062e74a86"
+      "bytes": 24380,
+      "sha256": "c90dd007c4f78fb8b28576642909b090d1754634f2af0cc071f6960695e5b1dc"
     },
     {
       "path": "context/p256-schneier-claim-2026-12-04.md",
