@@ -185,6 +185,24 @@ Four further readings of the x(G/2) values were tested on Nov 12, 2026, and none
 
 Field size matches on three curves and fails on secp256k1. Across moduli 5 to 16, one relation fits all four: the final digit is congruent to (bit length of x − 1) mod 6. It is not a literal remainder, since mod 6 cannot produce secp192k1's 6, and the same search on random numbers yields a four-of-four fit in 24% of runs.
 
+## Finding 10: the shared constant is a product of fields, not a field
+
+The shared body of x(G/2) reads, in the nibble-aligned form `x(G/2) = A · 2¹⁵⁶ + B · 2⁴ + C`, like a digit sitting in a mixed radix, which invites the reading that `B` is itself a field element or a field modulus. It is not: `B` is composite in both rings where one might look, so no field of that size exists. Checks run Dec 5, 2026.
+
+As an integer, `B = 0x8ce563f89a0ed9414f5aa28ad0d96d6795f9c6` factors as
+
+```
+B = 2 · 3 · 7 · 43 · 13217 · 147227 · 10701583 · 1003369105457 · 83266702588577
+```
+
+This is the same factorisation Finding 8 and the main paper report for the shared core, which confirms `B` (the 38-hex, ~152-bit value with the leading `8`) is the object they were describing, not the 37-hex tail. Its leading `2 · 3 · 7 · 43 = 1806` is the quantity tested as an extension-field degree in Finding 5. Because `B` is squarefree composite, there is no field GF(`B`); the ring ℤ/`B` is by the Chinese Remainder Theorem a product of nine prime fields, GF(2) × GF(3) × GF(7) × GF(43) × GF(13217) × GF(147227) × GF(10701583) × GF(1003369105457) × GF(83266702588577), which has zero divisors and is not a field.
+
+Read as a polynomial over GF(2) (bit `i` → `xⁱ`, the Finding 8 reading), `B` factors into eight irreducibles of degree 1, 1, 3, 4, 16, 24, 50 and 52. It is therefore not irreducible, so it does not define the binary field GF(2¹⁵¹); GF(2)[x]/(`B`) is again a product of small binary fields, not a single one. The profile is unremarkable: a random 152-bit polynomial over GF(2) is irreducible about 1% of the time and averages about five irreducible factors, so `B`'s eight factors with small pieces present is the typical case, not a field signature.
+
+The one binary-field echo is the irreducible factor `x⁶ + x³ + 1`, the ninth cyclotomic polynomial Φ₉(x), which divides the full secp224k1/secp256k1 value — the cube-roots-of-unity factor already noted in Finding 8 and tied to the j = 0 symmetry of CM by Q(√−3). But a small cyclotomic factor appears in a random polynomial of this size about 82% of the time, and nothing connects this GF(2)[x] factor to the prime field GF(p) the curve actually uses. It is suggestive of the j = 0 structure, not evidence of a hidden field.
+
+So the "it looks like a field" reading resolves, in both ℤ and GF(2)[x], to "it is a product of small fields": a structural curiosity of the shared constant, consistent with the main paper's account of one value reduced per curve, and not a field, a modulus or a trapdoor. The prime-order caveat from the other findings is untouched.
+
 ## Interpretation
 
 These results show undisclosed selection rules, not a weakness. Two of the choices have standard reasons. p ≡ 1 (mod 3) gives these curves complex multiplication by the ring of integers of Q(√−3), which makes group orders easy to compute and enables the GLV speedup. Its known security cost is about a √6 speedup to Pollard rho. Small b values are an ordinary efficiency preference.
