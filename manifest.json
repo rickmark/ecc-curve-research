@@ -756,8 +756,8 @@
     },
     {
       "path": "tools/README.md",
-      "bytes": 5850,
-      "sha256": "fa199154939bb7222b4437d1c30107e36aa2939f00fd41524307ba7d5c52b70a"
+      "bytes": 9509,
+      "sha256": "c4f8cf3bfbe6c281a84bb124d00be5fce360f05ca69035ed7b6dfaa10a1f1525"
     },
     {
       "path": "tools/scan_small_G.py",
@@ -771,8 +771,8 @@
     },
     {
       "path": "tools/scan_small_curves.py",
-      "bytes": 7240,
-      "sha256": "c2a23c1712e3648ae1646dbdbf394a8a0fbe096957365346e7a326b67e7b1105"
+      "bytes": 10915,
+      "sha256": "c567251cd68af391a19a352c091cf9703670a8ade0358e0de45cbc1a2a6171bf"
     }
   ],
   "chat_exports_added": "2026-12-04"

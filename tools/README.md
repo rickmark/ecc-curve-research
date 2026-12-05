@@ -11,42 +11,94 @@ two directions:
   `H` exists with `G = k·H` for small `k` (equivalently `H = G/k`). This is the primary scan.
 - **forward** `k·G` — asks whether a small multiple of `G` lands on a structured point.
 
-## scan_small_curves.py — all four curves, both directions
+## scan_small_curves.py — seven curves, two modes
 
-The general scanner. A per-curve table holds the domain parameters for **P-192**, **P-224**,
-**P-256** (the verifiably-random NIST r1 curves, `a = −3`) and **secp256k1** (the Koblitz curve,
-`a = 0`, `b = 7`), so the families can be compared side by side. Each field prime is written
-arithmetically rather than as a bare hex literal (e.g. `p256 = 2**256 − 2**224 + 2**192 + 2**96 − 1`,
-`k1 = 2**256 − 2**32 − 977`).
+The general scanner. A per-curve table holds the domain parameters for the whole **prime-field
+Koblitz family** — `k160` secp160k1 (`b = 7`), `k192` secp192k1 (`b = 3`), `k224` secp224k1
+(`b = 5`), `k256` secp256k1 (`b = 7`; alias `k1`), all with `a = 0` and a small-prime `b` — and the
+**NIST verifiably-random r1 family** — `p192`, `p224`, `p256`, all with `a = −3` and a hash-derived
+`b`. Each clean generalized-Mersenne prime is written arithmetically (e.g. `k256 = 2**256 − 2**32 −
+977`, `p256 = 2**256 − 2**224 + 2**192 + 2**96 − 1`); the irregular SEC Koblitz primes are literals.
 
-**Startup self-check.** Before any scan, every curve's generator is checked against the curve
-equation `y² ≡ x³ + a·x + b (mod p)`. A failure aborts with a message rather than scanning bad
-constants. All four shipped curves pass:
+**Startup self-check.** Before any scan or probe, every selected curve's generator is checked against
+the curve equation `y² ≡ x³ + a·x + b (mod p)`. A failure aborts with a message rather than running on
+bad constants. All seven shipped curves pass:
 
 ```
 self-check: generator on curve y^2 == x^3 + a*x + b (mod p)
-   p192  PASS   p224  PASS   p256  PASS   k1  PASS
+   k160 PASS  k192 PASS  k224 PASS  k256 PASS  p192 PASS  p224 PASS  p256 PASS
 ```
 
-For `k = 1, 2, 3, …` the scanner watches for a point whose x- or y-coordinate is *unusually small* —
-close to 0 or to `p`, in the signed sense `min(v, p − v)` — and prints a line each time the record
-improves. The inverse direction is a full scalar multiply per `k`; the forward direction is a single
-point addition per `k` (`P += G`), so it covers far more `k` per second.
+Two modes:
+
+- **scan** (default) — for `k = 1, 2, 3, …`, watches a point whose x- or y-coordinate is *unusually
+  small* (close to 0 or `p`, signed sense `min(v, p − v)`) and prints each new record. The inverse
+  direction `G/k` is a full scalar multiply per `k`; the forward direction `k·G` is a single point
+  addition per `k`, so it covers far more `k` per second.
+- **`--scalar-probe`** — skips the walk and evaluates the specific scalars `f(n, k) = x(G/k)` for
+  `k ∈ {2, b, b⁻¹}` plus `x(b·G)`, then (over the selected Koblitz curves) reports the longest common
+  hex substring of their `x(G/2)` values — the half-generator "shared constant" check (below).
 
 ### Usage
 
 ```sh
-python3 scan_small_curves.py                                   # all four curves, G/k, 10s each
-python3 scan_small_curves.py --curve k1 --direction inv        # one curve, inverse only
+python3 scan_small_curves.py                                   # all seven curves, G/k scan, 10s each
+python3 scan_small_curves.py --curve kfamily --scalar-probe    # the f(n,k) / shared-constant check
+python3 scan_small_curves.py --curve k1 --direction inv        # one curve, inverse scan
 python3 scan_small_curves.py --curve p256 --direction both     # both directions
 python3 scan_small_curves.py --direction fwd --seconds 60      # forward walk, time budget
 python3 scan_small_curves.py --max 5000000                     # stop after this many k
 python3 scan_small_curves.py --target-bits 200                 # stop early within 200 bits of 0/p
 ```
 
-`--curve` takes `p192｜p224｜p256｜k1｜all` (default `all`); `--direction` takes `inv｜fwd｜both`
-(default `inv`). Each record line is `k`, which coordinate (`x`/`y`), how many bits it sits from 0/p,
-and that signed distance in hex. Pure Python, standard library only.
+`--curve` takes a single key (`k160｜k192｜k224｜k256｜k1｜p192｜p224｜p256`) or a group
+(`kfamily｜rfamily｜all`, default `all`); `--direction` takes `inv｜fwd｜both` (default `inv`).
+Each scan record line is `k`, which coordinate (`x`/`y`), how many bits it sits from 0/p, and that
+signed distance in hex. Pure Python, standard library only.
+
+### Result (`--scalar-probe`): the half-generator shared constant, and a dead end for `b` as scalar
+
+Running the probe over the Koblitz family makes the papers' central observation explicit. `f(n, 2) =
+x(G/2)` embeds the **same fixed constant** on every k-curve, independent of the field prime and the
+group order:
+
+```
+k160  x(G/2) = 0x48            ce563f89a0ed9414f5aa28ad0d96d6795f9c6 2
+k192  x(G/2) = 0x554123b78     ce563f89a0ed9414f5aa28ad0d96d6795f9c6 6
+k224  x(G/2) = 0x3b78          ce563f89a0ed9414f5aa28ad0d96d6795f9c6 3
+k256  x(G/2) = 0x3b78          ce563f89a0ed9414f5aa28ad0d96d6795f9c6 3
+shared substring: 8ce563f89a0ed9414f5aa28ad0d96d6795f9c6  (38 hex digits ≈ 152 bits)
+```
+
+The ~152-bit core appears verbatim in all four `x(G/2)` values (secp224k1 and secp256k1 are
+*identical*, `0x3b78…9c63`), across four different fields and orders — the signature of a generator
+chosen so that `G/2` lands on a shared constant. On the r1 curves `x(G/2)` is an ordinary full-width
+coordinate with no shared structure (P-256 `x(G/2) = 0x2afa386b…`, 254 bits).
+
+Using **`b` as the scalar is a dead end**: `x(G/b)` and `x(b·G)` are full-width and unremarkable on
+every k-curve (secp256k1 `x(G/b)` = 255 bits, secp224k1 = 223, …). The scalar that pulls out the
+shared constant is `2` (halving), not `b`. The small-prime `b ∈ {3, 5, 7}` is a *separate* low-entropy
+tell — another chosen-looking parameter — not the linking scalar. This is a reproduction of the
+provenance observation (the generator was evidently chosen), not a discrete-log break; in a
+prime-order group a chosen `G` is not itself a trapdoor. See the
+[December 4 note](../context/p256-schneier-claim-2026-12-04.md).
+
+### Result (scan): three clean NIST curves, Koblitz anomaly in the inverse direction
+
+This is the side-by-side the scan mode was built for. It is **not** "all null."
+
+- **The three NIST r1 curves (P-192, P-224, P-256) are clean in both directions.** Their generators
+  sit at a near-full-width coordinate and the record slides one or two bits at a time, the expected
+  random-walk profile. Inverse direction, first few `k`: P-192 records 187 → 186 (of 192 bits),
+  P-224 223 → 221 → 219 (of 224), P-256 255 → 254 → 251 (of 256). Forward walks over a few hundred
+  thousand `k` bottom out around 238 bits (P-256) with no sudden drop. A null result.
+- **secp256k1 is clean forward but anomalous inverse.** Its forward walk looks like the others
+  (≈234 bits over a few hundred thousand `k`). But the **inverse** scan drops at `k = 2` from 255
+  bits straight to **166 bits**, `x = 0x3b78ce563f89a0ed9414f5aa28ad0d96d6795f9c63` — an 89-bit jump
+  in a single step. That value is exactly the archive's published `x(G/2)` for secp256k1, the
+  half-generator the Koblitz papers census. The scanner reproduces the papers' central observation
+  as a record it finds on its own, with no secp256k1-specific knowledge beyond the domain
+  parameters.
 
 ### Result: three clean NIST curves, one Koblitz anomaly in the inverse direction
 
