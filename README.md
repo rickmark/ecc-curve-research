@@ -11,6 +11,7 @@ reading guide, which orders the papers and explains what each one claims.
 
 - **[Bitcoin, secp256k1 and ECC: curve research and publications](https://rickmark.me/research/ecc-curve-research/)** — the reading guide and entry point for everything in this repository.
 - [An Undisclosed Generation Procedure in the SEC 2 Prime Koblitz Curves](https://rickmark.me/blog/undisclosed-generation-procedure-sec-2-prime-koblitz-curves/) (2026-11-11) — the three regularities, the reconstructed selection rule and the attack paths checked.
+- [Concealment, Not Security: the Free Generator and the Verifiably-Random Coefficient](https://rickmark.me/blog/concealment-not-security-free-generator/) (2026-12-05) — a continuation of the Koblitz paper: the shared generator constant set beside the NIST verifiably-random curves, and why a hashed coefficient cannot certify a freely-chosen generator.
 - [Confirming vs. Providing: Where Dual-Use Lines Belong](https://rickmark.me/blog/confirming-vs-providing-exploitability/) (2026-11-27) — the dual-use calibration argument, where a refusal collapsed understanding an impact into requesting an attack.
 - [NSA cryptography warnings, the Riemann Hypothesis proof and Bitcoin ECC research](https://rickmark.me/blog/nsa-riemann-hypothesis-bitcoin-ecc/) (2026-12-03) — the December disclosures, the RH verification record and the limits of connecting either to this research.
 

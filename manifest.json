@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7340,
-      "sha256": "93874a400b414c14ccc1560323f7e60864daeacb8ab22ecbf543ab9cc0824289"
+      "bytes": 7696,
+      "sha256": "d42917fcdca2d3775b249ec964794617f7157f95c7acb18c25ff122326b9c64c"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
@@ -28,6 +28,11 @@
       "path": "artifacts/Clean Tori, Chaotic Curve.html",
       "bytes": 15024,
       "sha256": "489d76e84a67cc408147eec70539c728cc4bb6120b0ef6c4b728745a268f9b8c"
+    },
+    {
+      "path": "artifacts/Concealment, Not Security - the Free Generator and the Verifiably-Random Coefficient.md",
+      "bytes": 12532,
+      "sha256": "70f81c1683c728cd8b2921d8d85bcea2ed3d65542a9874a5a01e49e5c0461864"
     },
     {
       "path": "artifacts/Nested Cyclic Structure in secp160k1 Prime Constant.md",
@@ -531,8 +536,8 @@
     },
     {
       "path": "context/p256-schneier-claim-2026-12-04.md",
-      "bytes": 11915,
-      "sha256": "d6a97d122484b943614d6962b8690185ab0b65391ac779a2ee877674b85320d5"
+      "bytes": 7869,
+      "sha256": "e2ddde99a934a69698a02b372ae07d6aa20b8a0e3fa90415d94951e10e3f59b6"
     },
     {
       "path": "context/dual-use-calibration-note.txt",
