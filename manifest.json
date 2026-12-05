@@ -11,8 +11,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7696,
-      "sha256": "d42917fcdca2d3775b249ec964794617f7157f95c7acb18c25ff122326b9c64c"
+      "bytes": 7870,
+      "sha256": "ecdf57a8fb8453fe5b5811a80e6ba00bef1bb422ccfce2354137b25fb747bd40"
     },
     {
       "path": "artifacts/Addendum Computational Checks on the SEC 2 Koblitz Residues.md",
@@ -38,6 +38,11 @@
       "path": "artifacts/Nested Cyclic Structure in secp160k1 Prime Constant.md",
       "bytes": 21759,
       "sha256": "b5d50272ff1f3007292522c9ca6bd9291a856d935dbb4a6441f852b2de656d9c"
+    },
+    {
+      "path": "artifacts/Polynomial Collapse - Each Constant as a Product of Prime-Factor Terms.html",
+      "bytes": 18726,
+      "sha256": "e6ad7750be7e0086c481647daf43c07ca918481a86ad4a1aa01a36f10ed7f5f4"
     },
     {
       "path": "artifacts/Shapes of y² = x³ + 7.html",
