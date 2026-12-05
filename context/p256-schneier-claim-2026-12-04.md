@@ -95,6 +95,43 @@ the k1 curves, arriving on the family that was supposed to already have an answe
 seed at all: SEC 2 gives it no verifiable-randomness derivation, so its generator provenance is
 reconstructable only after the fact, which is the work in these papers.
 
+## A hypothesis: what the "verifiably random" seed may protect (conjecture)
+
+Added at the researcher's request, 2026-12-05, and flagged as his open conjecture, not an
+established result. It is a reading of the provenance gap, offered as a question worth taking
+seriously, not a demonstrated mechanism.
+
+The P-256 family's "verifiably random" generation pins the coefficient `b` to `SHA-1(SEED)`
+(via `r·b² ≡ a³ mod p`) but leaves two inputs unjustified: the 160-bit seed has no stated
+derivation, and the generator `G` is chosen at will, outside the procedure entirely. The
+hypothesis joins these:
+
+- **The free choice of `G` is the lever.** A selector with any criterion for an advantageous
+  generator could choose `G` to meet it and publish it; nothing in the procedure derives or
+  records `G`, so a chosen-`G` curve is indistinguishable from an honest one on the public record.
+- **The hashed `b` may protect the seed, not the user.** Making `b` a checkable function of the
+  seed draws scrutiny toward a clean derivation and away from the seed itself — the one input no
+  one can account for, and the only place a trapdoor could live. On this reading the
+  random-looking `b` launders attention rather than conferring trust. This is unlike the k1 curves,
+  which ship no seed at all and so make no such claim to launder.
+- **Conclusion.** Without a nothing-up-my-sleeve justification for *both* `G` and `b` — and,
+  behind `b`, for the seed — "verifiably random" is useless as an assurance: it excludes only an
+  un-hashed `b`, a form of tampering no one would attempt.
+
+Three caveats keep this a conjecture rather than an accusation:
+
+1. In a prime-order group a freely chosen `G` is **not** by itself a known discrete-log trapdoor
+   (all generators are equivalent under the group law), so this is a provenance/rigidity gap and a
+   "cannot be ruled out" argument, not a demonstrated break.
+2. The archive's own `tools/scan_small_curves.py` finds no unusually small or structured generator
+   on the r1 curves. Scanning `G/k = [k⁻¹ mod n]·G` for `k = 1…4000`, the closest any coordinate
+   comes to 0 or `p` is 177 bits (P-192), 210 bits (P-224) and 240 bits (P-256) — an ordinary
+   random-walk profile. That is no evidence of an *exploited* choice, only of an unexplained one.
+   (secp256k1, by contrast, drops to 166 bits at `k = 2`, reproducing its published `x(G/2)`.)
+3. The contrast with the k1 curves does not make them cleaner. They carry no seed and no
+   nothing-up-my-sleeve derivation at all — a thinner provenance story, not a stronger one, and the
+   gap this archive exists to document.
+
 ## What would move this from inference to evidence
 
 Unchanged from the correlation note: a specified map, its inputs and assumptions, a reproducible
